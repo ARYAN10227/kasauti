@@ -113,7 +113,7 @@ email ─> reader.py ─> check.py ─> verdict.py ─> page
 
 ## Privacy
 
-Kasauti has no database and does not store what you paste. Your email goes to Groq only when the rules can't find the journal's name. The findings, which include the site's address, go to Groq to be worded. The ISSN or journal name goes to OpenAlex, Crossref and DOAJ, and the site's domain goes to RDAP.
+Kasauti has no database and does not store what you paste. To limit abuse, the server keeps a visitor's network address in memory for one minute and allows 12 live checks in that time. Your email goes to Groq only when the rules can't find the journal's name. The findings, which include the site's address, go to Groq to be worded. The ISSN or journal name goes to OpenAlex, Crossref and DOAJ, and the site's domain goes to RDAP.
 
 ## Credits
 

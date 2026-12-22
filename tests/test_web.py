@@ -1,4 +1,5 @@
 """The endpoint against bad input. No network."""
+import time
 import unittest
 from unittest import mock
 
@@ -25,6 +26,21 @@ class BadInput(unittest.TestCase):
         self.assertEqual([r["verdict"] for r in got], ["clone", "match", "unconfirmed"])
         self.assertTrue(all(r["explanation"] for r in got))
 
+
+
+class RateLimit(unittest.TestCase):
+    def test_thirteenth_check_in_a_minute_is_refused_then_allowed_later(self):
+        web._hits.clear()
+        self.assertTrue(all(web.allow("a", now=100 + i) for i in range(web.RATE_MAX)))
+        self.assertFalse(web.allow("a", now=120))
+        self.assertTrue(web.allow("b", now=120))  # another visitor is not affected
+        self.assertTrue(web.allow("a", now=100 + web.RATE_WINDOW + 1))
+
+    def test_saved_samples_are_never_limited(self):
+        web._hits.clear()
+        web._hits["a"] = [time.time()] * web.RATE_MAX
+        self.assertEqual(web.run_check(b'{"case": "1-clone"}', client="a")[0], 200)
+        self.assertEqual(web.run_check(b'{"text": "hello"}', client="a")[0], 429)
 
 if __name__ == "__main__":
     unittest.main()

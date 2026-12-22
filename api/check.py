@@ -14,10 +14,23 @@ class handler(BaseHTTPRequestHandler):
             length = int(self.headers.get("Content-Length") or 0)
         except ValueError:
             length = 0
-        if length > web.MAX_BODY:
+        # A page on another site can only send JSON here if we allow it, and we don't. So insist on JSON.
+        if not (self.headers.get("Content-Type") or "").lower().startswith("application/json"):
+            status, out = 415, {"error": "Send the request as JSON."}
+        elif length > web.MAX_BODY:
             status, out = 413, {"error": "That is too long. Paste just the email."}
         else:
-            status, out = web.run_check(self.rfile.read(length))
+            # Vercel sets x-real-ip itself, so a visitor can't fake it.
+            client = self.headers.get("x-real-ip") or self.client_address[0]
+            status, out = web.run_check(self.rfile.read(length), client=client)
+        self._send(status, out)
+
+    def _refuse(self):
+        self._send(405, {"error": "Use POST."})
+
+    do_GET = do_PUT = do_DELETE = do_PATCH = do_OPTIONS = do_HEAD = _refuse
+
+    def _send(self, status, out):
         payload = json.dumps(out).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")

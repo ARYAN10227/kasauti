@@ -12,6 +12,8 @@ STATIC = {"/": "index.html", "/index.html": "index.html", "/favicon.svg": "favic
 
 
 class Handler(SimpleHTTPRequestHandler):
+    _send = CheckHandler._send  # the JSON reply both endpoints use
+
     def do_GET(self):
         path = self.path.split("?")[0]
         if path == "/api/cases":

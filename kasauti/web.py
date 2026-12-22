@@ -2,12 +2,28 @@
 import json
 import os
 import sys
+import time
 
 from . import ai
 from . import check as checker
 from . import sources
 
 MAX_BODY = 64_000
+RATE_MAX, RATE_WINDOW = 12, 60  # live checks per visitor per minute
+_hits = {}
+
+
+def allow(client, now=None):
+    """A best-effort limit kept in this server's memory, never on disk. Each address is forgotten after a minute."""
+    now = time.time() if now is None else now
+    if len(_hits) > 5000:
+        _hits.clear()
+    recent = [t for t in _hits.get(client, ()) if now - t < RATE_WINDOW]
+    ok = len(recent) < RATE_MAX
+    if ok:
+        recent.append(now)
+    _hits[client] = recent
+    return ok
 CASES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "cases")
 
 
@@ -40,16 +56,16 @@ def cases():
     return 200, {"cases": out, "backtest": _load_backtest("summary.json"), "chatbot": _load_backtest("chatbot.json")}
 
 
-def run_check(body):
+def run_check(body, client=None):
     """The endpoint. An unexpected failure becomes a plain message, never a stack trace."""
     try:
-        return _run_check(body)
+        return _run_check(body, client)
     except Exception as e:  # the type only: the message could repeat what a visitor pasted
         print("check failed:", type(e).__name__, file=sys.stderr)
         return 500, {"error": "Something went wrong on our side. Try again in a minute."}
 
 
-def _run_check(body):
+def _run_check(body, client=None):
     """body: {'text': ...} for a live check, or {'case': id} to replay a saved one."""
     if len(body) > MAX_BODY:
         return 413, {"error": "That is too long. Paste just the email, up to about 60,000 characters."}
@@ -71,6 +87,8 @@ def _run_check(body):
     text = req.get("text")
     if not isinstance(text, str) or not text.strip():
         return 400, {"error": "Paste an email, a link or an ISSN first."}
+    if client and not allow(client):  # saved samples above cost nothing, so only live checks count
+        return 429, {"error": "Too many checks from your connection. Wait a minute and try again."}
     out = checker.check(text)
     out["ai_title"] = None
     if not out["journal"]:  # the plain rules found no journal, so ask the AI reader for its name
