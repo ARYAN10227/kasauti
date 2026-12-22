@@ -144,7 +144,9 @@ def _judge(said, verdict, facts):
 
 
 def facts_for(result):
-    rows = [f"- {r['title']}. {r['detail']}" for r in result["rows"] if r["rule"] != "pressure"]
+    """Our evidence rows. Not the email's wording, and not a valid ISSN, which proves nothing."""
+    rows = [f"- {r['title']}. {r['detail']}" for r in result["rows"]
+            if r["rule"] != "pressure" and not (r["rule"] == "issn" and r["status"] == "good")]
     return "\n".join([f"Verdict: {_MEANING[result['verdict']]}", result["headline"],
                       f"Real site: {result['real_site'] or 'not on record'}"] + rows)
 
