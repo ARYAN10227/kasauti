@@ -9,6 +9,7 @@ EMAIL = "dear sir ur paper is selected for the bulletin des  sciences mathémati
 RESULT = {"verdict": "clone", "headline": "btmsjournal.com is a clone of a real journal.",
           "real_site": "https://www.sciencedirect.com/journal/x",
           "rows": [{"rule": "age", "status": "warn", "title": "Domain registered in 2024, journal publishing since 1879", "detail": "Late."},
+                   {"rule": "registered", "status": "neutral", "title": "On record", "detail": "Bulletin, publishing since 1879. Found in OpenAlex, Crossref."},
                    {"rule": "issn", "status": "good", "title": "ISSN is well-formed", "detail": "VALID-ISSN"},
                    {"rule": "pressure", "status": "note", "title": "Wording", "detail": "SECRET-FROM-EMAIL"}]}
 FACTS = ai.facts_for(RESULT)
@@ -71,6 +72,7 @@ class Explanation(unittest.TestCase):
 
     def test_rows_that_prove_nothing_are_left_out(self):
         self.assertNotIn("VALID-ISSN", FACTS)
+        self.assertNotIn("Crossref", FACTS)
         self.assertIn("1879", FACTS)
 
 

@@ -149,7 +149,8 @@ _PROVES_NOTHING = {("issn", "good"), ("age", "neutral")}
 
 def facts_for(result):
     """Our evidence rows, without the email's wording and without rows that prove nothing."""
-    rows = [f"- {r['title']}. {r['detail']}" for r in result["rows"]
+    # "Found in OpenAlex, Crossref" is about the journal, but models read it as "both hold this address".
+    rows = [f"- {r['title']}. {re.sub(r' Found in [^.]*[.]$', '', r['detail'])}" for r in result["rows"]
             if r["rule"] != "pressure" and (r["rule"], r["status"]) not in _PROVES_NOTHING]
     return "\n".join([f"Verdict: {_MEANING[result['verdict']]}", result["headline"],
                       f"Real site: {result['real_site'] or 'not on record'}"] + rows)

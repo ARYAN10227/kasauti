@@ -117,7 +117,7 @@ Kasauti has no database and does not store what you paste. Your email goes to Gr
 
 - [Retraction Watch Hijacked Journal Checker](https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/), created by Anna Abalkina with Retraction Watch. We found no licence on it, so this repo holds no copy of the list. Kasauti reads their public sheet when it runs, and the saved samples keep only the entries they use.
 - Journal records: [OpenAlex](https://openalex.org), [Crossref](https://www.crossref.org) and [DOAJ](https://doaj.org). Domain dates: RDAP.
-- We used Claude Code to help write the code, tests and docs.
+- We used Claude Code as our coding assistant. It drafted most of the code, tests and docs to our brief.
 
 ## Team
 
