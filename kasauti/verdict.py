@@ -29,7 +29,7 @@ def rule_listed(site, rw):
         return _row("listed", "bad", "This site is a known clone",
                     f"{site} is on the Retraction Watch Hijacked Journal Checker.{real}", rw.get("page")) | {"entry": hit}
     return _row("listed", "neutral", "Not on the known-clone list",
-                f"{site} is not among the {len(rw['entries'])} entries. New clones appear before they are listed, "
+                f"{site} is not among the {rw.get('total') or len(rw['entries'])} entries. New clones appear before they are listed, "
                 "so this alone proves nothing.", rw.get("page"))
 
 

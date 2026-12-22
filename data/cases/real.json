@@ -1,0 +1,1486 @@
+{
+ "id": "real",
+ "label": "The real journal",
+ "hint": "same journal family, real site",
+ "text": "Subject: Decision on your submission\n\nDear Dr. Iyer,\n\nYour manuscript has completed peer review. The editor's decision is \"minor revision\". Please log in to see the reviewers' comments and upload your revised file within 30 days.\n\nJundishapur Journal of Microbiology (ISSN 2008-3645)\nhttps://brieflands.com/journals/jundishapur-journal-of-microbiology\n\nRegards,\nEditorial Office",
+ "recorded": "2026-12-22",
+ "rw": {
+  "available": true,
+  "updated": "November 9, 2026",
+  "entries": [
+   {
+    "clone_title": "JJM",
+    "clone_hosts": [
+     "jjmicrobiol.com"
+    ],
+    "clone_issns": [],
+    "original_title": "Jundishapur Journal of Microbiology",
+    "original_issns": [
+     "2008-3645",
+     "2008-4161"
+    ],
+    "original_url": "https://brieflands.com/journals/jundishapur-journal-of-microbiology"
+   }
+  ],
+  "total": 486
+ },
+ "recording": {
+  "https://doaj.org/api/search/journals/issn:2008-3645": [
+   200,
+   {
+    "total": 0,
+    "page": 1,
+    "pageSize": 10,
+    "timestamp": "2026-12-22T14:54:06.866019Z",
+    "query": "issn:2008-3645",
+    "results": [],
+    "last": "https://doaj.org/api/v4/search/journals/issn:2008-3645?page=1&pageSize=10"
+   }
+  ],
+  "https://api.crossref.org/journals/2008-3645": [
+   200,
+   {
+    "status": "ok",
+    "message-type": "journal",
+    "message-version": "1.0.0",
+    "message": {
+     "last-status-check-time": 1791249675793,
+     "counts": {
+      "current-dois": 203,
+      "backfile-dois": 1440,
+      "total-dois": 1643
+     },
+     "breakdowns": {
+      "dois-by-issued-year": [
+       [
+        2015,
+        250
+       ],
+       [
+        2014,
+        191
+       ],
+       [
+        2013,
+        178
+       ],
+       [
+        2016,
+        173
+       ],
+       [
+        2017,
+        103
+       ],
+       [
+        2021,
+        90
+       ],
+       [
+        2018,
+        84
+       ],
+       [
+        2025,
+        82
+       ],
+       [
+        2024,
+        81
+       ],
+       [
+        2020,
+        78
+       ],
+       [
+        2023,
+        73
+       ],
+       [
+        2019,
+        72
+       ],
+       [
+        2022,
+        69
+       ],
+       [
+        2012,
+        67
+       ],
+       [
+        2026,
+        40
+       ],
+       [
+        1970,
+        12
+       ]
+      ]
+     },
+     "publisher": "Brieflands",
+     "coverage": {
+      "affiliations-current": 0.01477832512315271,
+      "affiliation-ror-ids-backfile": 0.0,
+      "similarity-checking-current": 1.0,
+      "descriptions-current": 0.0,
+      "ror-ids-current": 0.0,
+      "funders-backfile": 0.0,
+      "licenses-backfile": 0.1902777777777778,
+      "funders-current": 0.0,
+      "affiliations-backfile": 0.0,
+      "resource-links-backfile": 0.1902777777777778,
+      "orcids-backfile": 0.1388888888888889,
+      "funder-ror-ids-current": 0.0,
+      "update-policies-current": 1.0,
+      "ror-ids-backfile": 0.0,
+      "orcids-current": 0.2660098522167488,
+      "similarity-checking-backfile": 0.9972222222222222,
+      "references-backfile": 0.9743055555555556,
+      "descriptions-backfile": 0.0,
+      "award-numbers-backfile": 0.0,
+      "update-policies-backfile": 0.9972222222222222,
+      "licenses-current": 1.0,
+      "award-numbers-current": 0.0,
+      "abstracts-backfile": 0.1902777777777778,
+      "resource-links-current": 1.0,
+      "affiliation-ror-ids-current": 0.0,
+      "funder-ror-ids-backfile": 0.0,
+      "abstracts-current": 1.0,
+      "references-current": 1.0
+     },
+     "title": "Jundishapur Journal of Microbiology",
+     "subjects": [],
+     "coverage-type": {
+      "all": {
+       "last-status-check-time": 1791249675793,
+       "affiliations": 0.001824817518248175,
+       "abstracts": 0.2901459854014599,
+       "orcids": 0.1545012165450122,
+       "affiliation-ror-ids": 0.0,
+       "licenses": 0.2901459854014599,
+       "references": 0.9768856447688564,
+       "funders": 0.0,
+       "similarity-checking": 0.9969586374695864,
+       "funder-ror-ids": 0.0,
+       "award-numbers": 0.0,
+       "ror-ids": 0.0,
+       "update-policies": 0.9969586374695864,
+       "resource-links": 0.2901459854014599,
+       "descriptions": 0.0
+      },
+      "backfile": {
+       "last-status-check-time": 1791249675793,
+       "affiliations": 0.0,
+       "abstracts": 0.1902777777777778,
+       "orcids": 0.1388888888888889,
+       "affiliation-ror-ids": 0.0,
+       "licenses": 0.1902777777777778,
+       "references": 0.9743055555555556,
+       "funders": 0.0,
+       "similarity-checking": 0.9972222222222222,
+       "funder-ror-ids": 0.0,
+       "award-numbers": 0.0,
+       "ror-ids": 0.0,
+       "update-policies": 0.9972222222222222,
+       "resource-links": 0.1902777777777778,
+       "descriptions": 0.0
+      },
+      "current": {
+       "last-status-check-time": 1791249675793,
+       "affiliations": 0.01477832512315271,
+       "abstracts": 1.0,
+       "orcids": 0.2660098522167488,
+       "affiliation-ror-ids": 0.0,
+       "licenses": 1.0,
+       "references": 1.0,
+       "funders": 0.0,
+       "similarity-checking": 1.0,
+       "funder-ror-ids": 0.0,
+       "award-numbers": 0.0,
+       "ror-ids": 0.0,
+       "update-policies": 1.0,
+       "resource-links": 1.0,
+       "descriptions": 0.0
+      }
+     },
+     "flags": {
+      "deposits-abstracts-current": true,
+      "deposits-orcids-current": true,
+      "deposits-affiliation-ror-ids-current": false,
+      "deposits": true,
+      "deposits-affiliations-backfile": false,
+      "deposits-update-policies-backfile": true,
+      "deposits-similarity-checking-backfile": true,
+      "deposits-award-numbers-current": false,
+      "deposits-resource-links-current": true,
+      "deposits-ror-ids-current": false,
+      "deposits-articles": true,
+      "deposits-affiliations-current": true,
+      "deposits-affiliation-ror-ids-backfile": false,
+      "deposits-funders-current": false,
+      "deposits-references-backfile": true,
+      "deposits-funder-ror-ids-current": false,
+      "deposits-ror-ids-backfile": false,
+      "deposits-abstracts-backfile": true,
+      "deposits-licenses-backfile": true,
+      "deposits-award-numbers-backfile": false,
+      "deposits-descriptions-current": false,
+      "deposits-references-current": true,
+      "deposits-resource-links-backfile": true,
+      "deposits-descriptions-backfile": false,
+      "deposits-orcids-backfile": true,
+      "deposits-funders-backfile": false,
+      "deposits-funder-ror-ids-backfile": false,
+      "deposits-update-policies-current": true,
+      "deposits-similarity-checking-current": true,
+      "deposits-licenses-current": true
+     },
+     "ISSN": [
+      "2008-3645",
+      "2008-4161"
+     ],
+     "issn-type": [
+      {
+       "type": "print",
+       "value": "2008-3645"
+      },
+      {
+       "type": "electronic",
+       "value": "2008-4161"
+      }
+     ]
+    }
+   }
+  ],
+  "https://api.openalex.org/sources/issn:2008-3645": [
+   200,
+   {
+    "id": "https://openalex.org/S2481182593",
+    "issn_l": "2008-3645",
+    "issn": [
+     "2008-3645",
+     "2008-4161"
+    ],
+    "display_name": "Jundishapur Journal of Microbiology",
+    "host_organization": "https://openalex.org/P4362561684",
+    "host_organization_name": "Brieflands",
+    "host_organization_lineage": [
+     "https://openalex.org/P4362561684"
+    ],
+    "works_count": 1763,
+    "oa_works_count": 1636,
+    "cited_by_count": 25678,
+    "summary_stats": {
+     "2yr_mean_citedness": 0.78,
+     "h_index": 63,
+     "i10_index": 763
+    },
+    "is_oa": true,
+    "is_in_doaj": false,
+    "is_in_doaj_since_year": null,
+    "is_high_oa_rate": true,
+    "is_high_oa_rate_since_year": 2018,
+    "is_in_scielo": false,
+    "is_ojs": false,
+    "is_preprint_repository": false,
+    "is_core": true,
+    "is_suspected_hijacked": false,
+    "listed_in": [
+     "cwts-core",
+     "dongbi-d",
+     "jufo-1",
+     "ki-jl-1",
+     "poland-70",
+     "russia-white-list-4"
+    ],
+    "oa_flip_year": 2017,
+    "first_publication_year": 2008,
+    "last_publication_year": 2026,
+    "ids": {
+     "openalex": "https://openalex.org/S2481182593",
+     "issn_l": "2008-3645",
+     "issn": [
+      "2008-3645",
+      "2008-4161"
+     ],
+     "mag": "2481182593",
+     "wikidata": "http://www.wikidata.org/entity/Q26841997",
+     "nlm": [
+      "101515122"
+     ]
+    },
+    "homepage_url": "https://brieflands.com/journals/jundishapur-journal-of-microbiology",
+    "apc_prices": [],
+    "apc_usd": null,
+    "apc_usd_by_year": null,
+    "country_code": "IR",
+    "societies": [],
+    "alternate_titles": [
+     "JJM",
+     "Jundishapur J Microbiol"
+    ],
+    "abbreviated_title": "Jundishapur J Microbiol",
+    "type": "journal",
+    "topics": [
+     {
+      "id": "https://openalex.org/T10147",
+      "display_name": "Antibiotic Resistance in Bacteria",
+      "count": 383,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2726",
+       "display_name": "Microbiology (medical)"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10195",
+      "display_name": "Antimicrobial Resistance in Staphylococcus",
+      "count": 180,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10150",
+      "display_name": "Antifungal resistance and susceptibility",
+      "count": 170,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10897",
+      "display_name": "Antibiotic Use and Resistance",
+      "count": 152,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12824",
+      "display_name": "Infections and bacterial resistance",
+      "count": 139,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2726",
+       "display_name": "Microbiology (medical)"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12167",
+      "display_name": "Bacterial Identification and Susceptibility Testing",
+      "count": 133,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2726",
+       "display_name": "Microbiology (medical)"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10151",
+      "display_name": "Hepatitis C virus research",
+      "count": 114,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2721",
+       "display_name": "Hepatology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10486",
+      "display_name": "Salmonella and Campylobacter epidemiology",
+      "count": 99,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1106",
+       "display_name": "Food Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10593",
+      "display_name": "Bacterial biofilms and quorum sensing",
+      "count": 93,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1312",
+       "display_name": "Molecular Biology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/13",
+       "display_name": "Biochemistry, Genetics and Molecular Biology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11232",
+      "display_name": "Urinary Tract Infections Management",
+      "count": 93,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2748",
+       "display_name": "Urology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10276",
+      "display_name": "Helicobacter pylori-related gastroenterology studies",
+      "count": 88,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2715",
+       "display_name": "Gastroenterology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11037",
+      "display_name": "Fungal Infections and Studies",
+      "count": 79,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10340",
+      "display_name": "Hepatitis B Virus Studies",
+      "count": 72,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2713",
+       "display_name": "Epidemiology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12668",
+      "display_name": "Yeasts and Rust Fungi Studies",
+      "count": 71,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2404",
+       "display_name": "Microbiology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10943",
+      "display_name": "Escherichia coli research studies",
+      "count": 68,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2404",
+       "display_name": "Microbiology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10225",
+      "display_name": "Essential Oils and Antimicrobial Activity",
+      "count": 67,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1106",
+       "display_name": "Food Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10041",
+      "display_name": "COVID-19 Clinical Research Studies",
+      "count": 66,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11086",
+      "display_name": "Parasitic Infections and Diagnostics",
+      "count": 61,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2405",
+       "display_name": "Parasitology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10038",
+      "display_name": "Tuberculosis Research and Epidemiology",
+      "count": 58,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11688",
+      "display_name": "Microbial infections and disease research",
+      "count": 56,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2404",
+       "display_name": "Microbiology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11381",
+      "display_name": "Infectious Diseases and Tuberculosis",
+      "count": 53,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10118",
+      "display_name": "SARS-CoV-2 and COVID-19 Research",
+      "count": 51,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10428",
+      "display_name": "Reproductive tract infections research",
+      "count": 51,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2404",
+       "display_name": "Microbiology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10823",
+      "display_name": "Research on Leishmaniasis Studies",
+      "count": 50,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2739",
+       "display_name": "Public Health, Environmental and Occupational Health"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11155",
+      "display_name": "Toxoplasma gondii Research Studies",
+      "count": 48,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2405",
+       "display_name": "Parasitology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     }
+    ],
+    "topic_share": [
+     {
+      "id": "https://openalex.org/T12824",
+      "display_name": "Infections and bacterial resistance",
+      "value": 0.0012361,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2726",
+       "display_name": "Microbiology (medical)"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13767",
+      "display_name": "Leech Biology and Applications",
+      "value": 0.0008145,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1103",
+       "display_name": "Animal Science and Zoology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10147",
+      "display_name": "Antibiotic Resistance in Bacteria",
+      "value": 0.0008031,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2726",
+       "display_name": "Microbiology (medical)"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10195",
+      "display_name": "Antimicrobial Resistance in Staphylococcus",
+      "value": 0.0007727,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12025",
+      "display_name": "Hepatitis Viruses Studies and Epidemiology",
+      "value": 0.0006151,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2721",
+       "display_name": "Hepatology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10150",
+      "display_name": "Antifungal resistance and susceptibility",
+      "value": 0.0005371,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13849",
+      "display_name": "Enterobacteriaceae and Cronobacter Research",
+      "value": 0.0004904,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2404",
+       "display_name": "Microbiology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10593",
+      "display_name": "Bacterial biofilms and quorum sensing",
+      "value": 0.0004598,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1312",
+       "display_name": "Molecular Biology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/13",
+       "display_name": "Biochemistry, Genetics and Molecular Biology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10897",
+      "display_name": "Antibiotic Use and Resistance",
+      "value": 0.0004168,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11232",
+      "display_name": "Urinary Tract Infections Management",
+      "value": 0.0004074,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2748",
+       "display_name": "Urology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12691",
+      "display_name": "Coccidia and coccidiosis research",
+      "value": 0.0004045,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1103",
+       "display_name": "Animal Science and Zoology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12167",
+      "display_name": "Bacterial Identification and Susceptibility Testing",
+      "value": 0.0004026,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2726",
+       "display_name": "Microbiology (medical)"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10151",
+      "display_name": "Hepatitis C virus research",
+      "value": 0.0003819,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2721",
+       "display_name": "Hepatology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11155",
+      "display_name": "Toxoplasma gondii Research Studies",
+      "value": 0.0003784,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2405",
+       "display_name": "Parasitology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11086",
+      "display_name": "Parasitic Infections and Diagnostics",
+      "value": 0.0003774,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2405",
+       "display_name": "Parasitology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10943",
+      "display_name": "Escherichia coli research studies",
+      "value": 0.0003099,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2404",
+       "display_name": "Microbiology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/24",
+       "display_name": "Immunology and Microbiology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11899",
+      "display_name": "Brucella: diagnosis, epidemiology, treatment",
+      "value": 0.0003071,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11037",
+      "display_name": "Fungal Infections and Studies",
+      "value": 0.0003069,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10976",
+      "display_name": "Viral gastroenteritis research and epidemiology",
+      "value": 0.0002997,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10340",
+      "display_name": "Hepatitis B Virus Studies",
+      "value": 0.000276,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2713",
+       "display_name": "Epidemiology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12107",
+      "display_name": "Leprosy Research and Treatment",
+      "value": 0.0002718,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10486",
+      "display_name": "Salmonella and Campylobacter epidemiology",
+      "value": 0.0002657,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1106",
+       "display_name": "Food Science"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11253",
+      "display_name": "Nail Diseases and Treatments",
+      "value": 0.0002643,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2708",
+       "display_name": "Dermatology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11754",
+      "display_name": "SARS-CoV-2 detection and testing",
+      "value": 0.0002568,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10276",
+      "display_name": "Helicobacter pylori-related gastroenterology studies",
+      "value": 0.000255,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2715",
+       "display_name": "Gastroenterology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     }
+    ],
+    "counts_by_year": [
+     {
+      "year": 2026,
+      "works_count": 46,
+      "oa_works_count": 46,
+      "cited_by_count": 1788
+     },
+     {
+      "year": 2025,
+      "works_count": 82,
+      "oa_works_count": 82,
+      "cited_by_count": 2286
+     },
+     {
+      "year": 2024,
+      "works_count": 81,
+      "oa_works_count": 81,
+      "cited_by_count": 2330
+     },
+     {
+      "year": 2023,
+      "works_count": 73,
+      "oa_works_count": 73,
+      "cited_by_count": 2364
+     },
+     {
+      "year": 2022,
+      "works_count": 69,
+      "oa_works_count": 69,
+      "cited_by_count": 2416
+     },
+     {
+      "year": 2021,
+      "works_count": 90,
+      "oa_works_count": 90,
+      "cited_by_count": 2557
+     },
+     {
+      "year": 2020,
+      "works_count": 78,
+      "oa_works_count": 78,
+      "cited_by_count": 2518
+     },
+     {
+      "year": 2019,
+      "works_count": 72,
+      "oa_works_count": 72,
+      "cited_by_count": 2250
+     },
+     {
+      "year": 2018,
+      "works_count": 83,
+      "oa_works_count": 83,
+      "cited_by_count": 2060
+     },
+     {
+      "year": 2017,
+      "works_count": 103,
+      "oa_works_count": 102,
+      "cited_by_count": 1808
+     },
+     {
+      "year": 2016,
+      "works_count": 171,
+      "oa_works_count": 171,
+      "cited_by_count": 1542
+     },
+     {
+      "year": 2015,
+      "works_count": 244,
+      "oa_works_count": 244,
+      "cited_by_count": 891
+     },
+     {
+      "year": 2014,
+      "works_count": 195,
+      "oa_works_count": 195,
+      "cited_by_count": 472
+     },
+     {
+      "year": 2013,
+      "works_count": 183,
+      "oa_works_count": 180,
+      "cited_by_count": 204
+     },
+     {
+      "year": 2012,
+      "works_count": 81,
+      "oa_works_count": 68,
+      "cited_by_count": 98
+     },
+     {
+      "year": 2011,
+      "works_count": 48,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 2010,
+      "works_count": 27,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 2009,
+      "works_count": 26,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 2008,
+      "works_count": 9,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     }
+    ],
+    "works_api_url": "https://api.openalex.org/works?filter=primary_location.source.id:S2481182593",
+    "updated_date": "2026-12-21T22:22:43",
+    "created_date": "2016-06-24T00:00:00"
+   }
+  ],
+  "https://rdap.verisign.com/com/v1/domain/brieflands.com": [
+   200,
+   {
+    "objectClassName": "domain",
+    "handle": "2686453132_DOMAIN_COM-VRSN",
+    "ldhName": "BRIEFLANDS.COM",
+    "links": [
+     {
+      "value": "https://rdap.verisign.com/com/v1/domain/brieflands.com",
+      "rel": "self",
+      "href": "https://rdap.verisign.com/com/v1/domain/brieflands.com",
+      "type": "application/rdap+json"
+     },
+     {
+      "value": "https://rdap.verisign.com/com/v1/domain/brieflands.com",
+      "rel": "related",
+      "href": "https://rdap.squarespace.domains/domain/BRIEFLANDS.COM",
+      "type": "application/rdap+json"
+     }
+    ],
+    "status": [
+     "client delete prohibited",
+     "client transfer prohibited"
+    ],
+    "entities": [
+     {
+      "objectClassName": "entity",
+      "handle": "895",
+      "roles": [
+       "registrar"
+      ],
+      "links": [
+       {
+        "href": "http://domains2.squarespace.com",
+        "type": "text/html",
+        "value": "https://rdap.squarespace.domains/",
+        "rel": "about"
+       }
+      ],
+      "publicIds": [
+       {
+        "type": "IANA Registrar ID",
+        "identifier": "895"
+       }
+      ],
+      "vcardArray": [
+       "vcard",
+       [
+        [
+         "version",
+         {},
+         "text",
+         "4.0"
+        ],
+        [
+         "fn",
+         {},
+         "text",
+         "Squarespace Domains II LLC"
+        ]
+       ]
+      ],
+      "entities": [
+       {
+        "objectClassName": "entity",
+        "roles": [
+         "abuse"
+        ],
+        "vcardArray": [
+         "vcard",
+         [
+          [
+           "version",
+           {},
+           "text",
+           "4.0"
+          ],
+          [
+           "fn",
+           {},
+           "text",
+           ""
+          ],
+          [
+           "tel",
+           {
+            "type": "voice"
+           },
+           "uri",
+           "tel:+1.6466935324"
+          ],
+          [
+           "email",
+           {},
+           "text",
+           "abuse-complaints@squarespace.com"
+          ]
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "events": [
+     {
+      "eventAction": "registration",
+      "eventDate": "2022-04-03T15:01:17Z"
+     },
+     {
+      "eventAction": "expiration",
+      "eventDate": "2027-04-03T15:01:17Z"
+     },
+     {
+      "eventAction": "last changed",
+      "eventDate": "2026-03-19T15:40:49Z"
+     },
+     {
+      "eventAction": "last update of RDAP database",
+      "eventDate": "2026-12-22T14:53:54Z"
+     }
+    ],
+    "secureDNS": {
+     "delegationSigned": false
+    },
+    "nameservers": [
+     {
+      "objectClassName": "nameserver",
+      "ldhName": "PAM.NS.CLOUDFLARE.COM"
+     },
+     {
+      "objectClassName": "nameserver",
+      "ldhName": "SCOTT.NS.CLOUDFLARE.COM"
+     }
+    ],
+    "rdapConformance": [
+     "rdap_level_0",
+     "icann_rdap_technical_implementation_guide_1",
+     "icann_rdap_response_profile_1"
+    ],
+    "notices": [
+     {
+      "title": "Terms of Service",
+      "description": [
+       "Service subject to Terms of Use."
+      ],
+      "links": [
+       {
+        "href": "https://www.verisign.com/domain-names/registration-data-access-protocol/terms-service/index.xhtml",
+        "type": "text/html",
+        "value": "https://rdap.verisign.com/com/v1/domain/brieflands.com",
+        "rel": "terms-of-service"
+       }
+      ]
+     },
+     {
+      "title": "Status Codes",
+      "description": [
+       "For more information on domain status codes, please visit https://icann.org/epp"
+      ],
+      "links": [
+       {
+        "href": "https://icann.org/epp",
+        "type": "text/html",
+        "value": "https://rdap.verisign.com/com/v1/domain/brieflands.com",
+        "rel": "glossary"
+       }
+      ]
+     },
+     {
+      "title": "RDDS Inaccuracy Complaint Form",
+      "description": [
+       "URL of the ICANN RDDS Inaccuracy Complaint Form: https://icann.org/wicf"
+      ],
+      "links": [
+       {
+        "href": "https://icann.org/wicf",
+        "type": "text/html",
+        "value": "https://rdap.verisign.com/com/v1/domain/brieflands.com",
+        "rel": "help"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

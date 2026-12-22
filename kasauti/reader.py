@@ -21,7 +21,7 @@ _PRESSURE = [
     ("guaranteed", re.compile(r"(?i)\b(guaranteed?|assured|100\s?%)\s+(acceptance|publication)\b")),
     ("fast", re.compile(r"(?i)\b(fast[- ]track|rapid publication|quick publication|express publication)\b")),
     ("personal_pay", re.compile(r"(?i)\b(upi|g\s?pay|google pay|phone\s?pe|paytm|western union|personal account|whatsapp)\b")),
-    ("deadline", re.compile(r"(?i)\b(pay|payment|fee|charges?)\b[^\n]{0,80}?\b(today|tomorrow|before|by|within|immediately|last date)\b")),
+    ("deadline", re.compile(r"(?i)\b(pay|payment|fee|charges?)\b[^\n]{0,80}?\b(today|tomorrow|before|immediately|last date|at the earliest)\b(?: \w+)?")),
     ("index_claim", re.compile(r"(?i)\b(scopus|web of science|sci[- ]?e?\b|ugc[- ]?care|pubmed)\b")),
 ]
 

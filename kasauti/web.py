@@ -1,0 +1,55 @@
+"""The two endpoints, as plain functions. server.py and api/*.py are thin wrappers."""
+import json
+import os
+
+from . import check as checker
+from . import sources
+
+MAX_BODY = 64_000
+CASES_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "cases")
+
+
+def _load_case(case_id):
+    if not case_id.replace("-", "").isalnum():
+        return None
+    try:
+        with open(os.path.join(CASES_DIR, case_id + ".json"), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+def cases():
+    """The bundled cases: label and text only. The recordings stay on the server."""
+    out = []
+    for name in sorted(os.listdir(CASES_DIR)):
+        if name.endswith(".json"):
+            c = _load_case(name[:-5])
+            if c:
+                out.append({k: c[k] for k in ("id", "label", "hint", "text", "recorded")})
+    return 200, {"cases": out}
+
+
+def run_check(body):
+    """body: {'text': ...} for a live check, or {'case': id} to replay a saved one."""
+    if len(body) > MAX_BODY:
+        return 413, {"error": "That is too long. Paste just the email, up to about 60,000 characters."}
+    try:
+        req = json.loads(body or b"{}")
+    except ValueError:
+        return 400, {"error": "The request was not valid JSON."}
+    if not isinstance(req, dict):
+        return 400, {"error": "The request was not valid JSON."}
+    if req.get("case"):
+        case = _load_case(str(req["case"]))
+        if not case:
+            return 404, {"error": "No such sample case."}
+        out = checker.check(case["text"], fetcher=sources.Replay(case["recording"]), rw_data=case["rw"])
+        out["replayed"] = case["recorded"]
+        return 200, out
+    text = req.get("text")
+    if not isinstance(text, str) or not text.strip():
+        return 400, {"error": "Paste an email, a link or an ISSN first."}
+    out = checker.check(text)
+    out["replayed"] = None
+    return 200, out

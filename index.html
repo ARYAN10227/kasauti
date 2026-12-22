@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kasauti: is this journal the real one?</title>
+<meta name="description" content="Paste a journal's acceptance email. Kasauti checks the site against the journal's registered record and the Retraction Watch list of cloned journals, and shows its evidence.">
+<meta property="og:title" content="Kasauti: is this journal the real one?">
+<meta property="og:description" content="Paste the acceptance email before you pay. Kasauti tells you if the journal's site is real or a clone, with the evidence.">
+<meta property="og:image" content="/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --stone: #1d2126; --stone-2: #2a3037; --paper: #f6f1e7; --card: #fffdf8; --ink: #20242a;
+    --muted: #666b73; --line: #e2dccd; --gold: #b8860b; --gold-soft: #f3e3b3;
+    --bad: #a4261d; --bad-bg: #fbe9e6; --warn: #8a5a00; --warn-bg: #fdf1d3;
+    --good: #1f6b3a; --good-bg: #e4f3e8; --unk: #4d5560; --unk-bg: #eceae4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+  a { color: #7a5a06; }
+  header { background: var(--stone); color: #f4efe3; padding: 34px 20px 44px; position: relative; overflow: hidden; }
+  header::after { content: ""; position: absolute; left: -5%; right: -5%; bottom: 14px; height: 5px;
+    background: linear-gradient(90deg, transparent, #d9a520 18%, #f1cf6a 50%, #c08e12 78%, transparent); transform: rotate(-0.6deg); border-radius: 3px; opacity: .9; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  h1 { font: 700 40px/1.1 Georgia, "Times New Roman", serif; margin: 0; letter-spacing: .3px; }
+  .hi { font-size: 24px; color: #e6c35c; }
+  .tag { font: 400 21px/1.35 Georgia, serif; margin: 10px 0 6px; color: #fff; }
+  .sub { color: #c9c4b8; margin: 0; max-width: 640px; }
+  main { padding: 26px 20px 60px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+  h2 { font: 700 20px/1.3 Georgia, serif; margin: 0 0 10px; }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 14px; }
+  .chip { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14.5px; cursor: pointer; color: var(--ink); }
+  .chip:hover, .chip:focus-visible { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px var(--gold-soft); }
+  .chip[aria-pressed="true"] { background: var(--stone); color: #fff; border-color: var(--stone); }
+  .chip small { color: var(--muted); margin-left: 6px; } .chip[aria-pressed="true"] small { color: #cfc9bb; }
+  textarea { width: 100%; min-height: 170px; resize: vertical; padding: 12px; border: 1px solid #cfc8b6; border-radius: 8px; font: 14.5px/1.5 ui-monospace, Menlo, Consolas, monospace; background: #fff; color: var(--ink); }
+  textarea:focus-visible { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-soft); }
+  .row { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+  button.go { background: var(--stone); color: #fff; border: 0; border-radius: 8px; padding: 11px 22px; font: 600 16px/1 inherit; cursor: pointer; }
+  button.go:hover { background: #000; } button.go:disabled { opacity: .55; cursor: wait; }
+  .hint { color: var(--muted); font-size: 14px; }
+  .verdict { border-radius: 12px; padding: 18px 20px; border: 1px solid; margin-bottom: 16px; }
+  .verdict .label { font: 700 13px/1 inherit; letter-spacing: 1.2px; text-transform: uppercase; }
+  .verdict .headline { font: 700 24px/1.25 Georgia, serif; margin: 8px 0 4px; overflow-wrap: anywhere; }
+  .verdict .real { margin: 6px 0 0; overflow-wrap: anywhere; }
+  .v-clone { background: var(--bad-bg); border-color: #e3b3ad; } .v-clone .label { color: var(--bad); }
+  .v-likely_clone { background: var(--warn-bg); border-color: #e6cf8d; } .v-likely_clone .label { color: var(--warn); }
+  .v-match { background: var(--good-bg); border-color: #acd3b7; } .v-match .label { color: var(--good); }
+  .v-unconfirmed { background: var(--unk-bg); border-color: #cfccc3; } .v-unconfirmed .label { color: var(--unk); }
+  ul.evidence { list-style: none; margin: 0; padding: 0; }
+  ul.evidence li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--line); }
+  ul.evidence li:first-child { border-top: 0; }
+  .dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font: 700 14px/1 inherit; color: #fff; margin-top: 1px; }
+  .s-bad { background: var(--bad); } .s-warn { background: #c18a12; } .s-good { background: var(--good); }
+  .s-neutral, .s-unknown, .s-note { background: #8b9099; }
+  .ev-title { font-weight: 650; } .ev-detail { color: #3d424a; overflow-wrap: anywhere; } .ev-src { font-size: 13.5px; }
+  ol.advice { margin: 6px 0 0; padding-left: 22px; } ol.advice li { margin: 4px 0; }
+  .read { font-size: 14px; color: var(--muted); margin-top: 14px; overflow-wrap: anywhere; }
+  .error { background: var(--bad-bg); border: 1px solid #e3b3ad; color: var(--bad); border-radius: 8px; padding: 12px 14px; }
+  .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid #cfc8b6; border-top-color: var(--stone); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -3px; margin-right: 8px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 650; } .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scroll { overflow-x: auto; }
+  footer { color: var(--muted); font-size: 14px; padding: 0 20px 40px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 560px) { h1 { font-size: 32px; } .tag { font-size: 18px; } .verdict .headline { font-size: 20px; } .panel { padding: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><h1>Kasauti</h1><span class="hi" lang="hi">कसौटी</span></div>
+    <p class="tag">Is this journal the real one?</p>
+    <p class="sub">A journal says your paper is accepted and asks for a fee. Paste the email here before you pay. Kasauti checks the site against the journal's registered record and shows you what it found.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel" aria-labelledby="try">
+    <h2 id="try">Check an email, a link or an ISSN</h2>
+    <div class="hint">Try a recorded case:</div>
+    <div class="chips" id="chips" role="group" aria-label="Sample cases"><span class="hint" id="chips-loading">Loading samples…</span></div>
+    <label for="text" class="hint">Or paste your own. Nothing you paste is stored.</label>
+    <textarea id="text" maxlength="60000" placeholder="Dear Author, we are pleased to inform you that your manuscript has been accepted…" spellcheck="false"></textarea>
+    <div class="row">
+      <button class="go" id="go" type="button">Check it</button>
+      <span class="hint" id="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section id="result" aria-live="polite" hidden>
+    <div class="verdict" id="verdict">
+      <div class="label" id="v-label"></div>
+      <div class="headline" id="v-headline"></div>
+      <p class="real" id="v-real" hidden></p>
+    </div>
+    <div class="panel">
+      <h2>What Kasauti found</h2>
+      <ul class="evidence" id="evidence"></ul>
+    </div>
+    <div class="panel">
+      <h2>What to do now</h2>
+      <ol class="advice" id="advice"></ol>
+      <p class="read" id="read"></p>
+    </div>
+  </section>
+  <div class="error" id="error" role="alert" hidden></div>
+
+  <section class="panel" aria-labelledby="how">
+    <h2 id="how">How it decides</h2>
+    <p>Rules in code decide the verdict. Each line of evidence links to the source it came from.</p>
+    <div class="scroll"><table>
+      <tr><th>Verdict</th><th>When</th></tr>
+      <tr><td><strong>Clone</strong></td><td>The site is on the <a href="https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/" rel="noopener">Retraction Watch Hijacked Journal Checker</a>.</td></tr>
+      <tr><td><strong>Probably a clone</strong></td><td>The site is not the one the registries hold for this journal, and either the domain was registered long after the journal began or the journal has been cloned before.</td></tr>
+      <tr><td><strong>Registered site</strong></td><td>The site is the one OpenAlex or DOAJ holds for this journal.</td></tr>
+      <tr><td><strong>Can't confirm</strong></td><td>Anything else. Kasauti says what is missing instead of guessing.</td></tr>
+    </table></div>
+    <p class="hint">"Registered site" means the address is the real one. It does not mean the journal is a good one. Kasauti does not rate journals.</p>
+  </section>
+
+  <section class="panel" id="backtest" aria-labelledby="bt" hidden>
+    <h2 id="bt">How well does it work</h2>
+    <div id="bt-body"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>The clone list is the <a href="https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/" rel="noopener">Retraction Watch Hijacked Journal Checker</a>, created by Anna Abalkina with Retraction Watch. Kasauti reads it from their public sheet and keeps no copy. Journal records come from <a href="https://openalex.org" rel="noopener">OpenAlex</a>, <a href="https://www.crossref.org" rel="noopener">Crossref</a> and <a href="https://doaj.org" rel="noopener">DOAJ</a>. Domain dates come from RDAP.</p>
+  <p>Kasauti is a student project and can be wrong. It is not legal or financial advice.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var LABELS = { clone: "Clone", likely_clone: "Probably a clone", match: "Registered site", unconfirmed: "Can't confirm" };
+  var MARK = { bad: "✕", warn: "!", good: "✓", neutral: "·", unknown: "?", note: "i" };
+  var $ = function (id) { return document.getElementById(id); };
+  var chosenCase = null;
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function safeLink(url, text) {
+    if (!/^https?:\/\//i.test(url || "")) return document.createTextNode(text || url || "");
+    var a = el("a", null, text || url); a.href = url; a.rel = "noopener noreferrer nofollow"; a.target = "_blank"; return a;
+  }
+
+  function show(r) {
+    $("error").hidden = true;
+    $("verdict").className = "verdict v-" + r.verdict;
+    $("v-label").textContent = LABELS[r.verdict] || r.verdict;
+    $("v-headline").textContent = r.headline;
+    var real = $("v-real"); real.textContent = ""; real.hidden = !r.real_site || r.verdict === "match";
+    if (!real.hidden) { real.appendChild(document.createTextNode((r.journal ? r.journal + " is registered at " : "Registered site: "))); real.appendChild(safeLink(r.real_site)); }
+    var ev = $("evidence"); ev.textContent = "";
+    r.rows.forEach(function (row) {
+      var li = el("li"); li.appendChild(el("span", "dot s-" + row.status, MARK[row.status] || "·"));
+      var body = el("div"); body.appendChild(el("div", "ev-title", row.title)); body.appendChild(el("div", "ev-detail", row.detail));
+      if (row.link && /^https?:/i.test(row.link)) { var s = el("div", "ev-src"); s.appendChild(safeLink(row.link, "See the source")); body.appendChild(s); }
+      li.appendChild(body); ev.appendChild(li);
+    });
+    var adv = $("advice"); adv.textContent = ""; (r.advice || []).forEach(function (a) { adv.appendChild(el("li", null, a)); });
+    var bits = [];
+    if (r.read.hosts.length) bits.push("site " + r.read.hosts.join(", "));
+    if (r.read.issns.length) bits.push("ISSN " + r.read.issns.join(", "));
+    if (r.read.titles && r.read.titles.length) bits.push("name \u201c" + r.read.titles[0] + "\u201d");
+    if (r.read.fees.length) bits.push("fee " + r.read.fees.join(", "));
+    $("read").textContent = (bits.length ? "Read from your text: " + bits.join(" · ") + ". " : "Kasauti found no site, ISSN or journal name in that text. ") +
+      (r.replayed ? "This is a recorded case: the answers were saved on " + r.replayed + " so it replays the same way every time." :
+        (r.list_updated ? "Clone list last updated " + r.list_updated + "." : ""));
+    $("result").hidden = false;
+    $("result").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function fail(msg) { $("result").hidden = true; var e = $("error"); e.textContent = msg; e.hidden = false; }
+
+  function run(payload) {
+    var go = $("go"); go.disabled = true;
+    $("status").innerHTML = ""; $("status").appendChild(el("span", "spinner")); $("status").appendChild(document.createTextNode(payload.case ? "Replaying the recorded case…" : "Asking the registries… this takes a few seconds."));
+    fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
+      .then(function (x) { if (!x.ok) { fail(x.j.error || "Something went wrong. Try again."); } else { show(x.j); } })
+      .catch(function () { fail("Could not reach Kasauti. Check your connection and try again."); })
+      .then(function () { go.disabled = false; $("status").textContent = ""; });
+  }
+
+  $("go").addEventListener("click", function () {
+    var text = $("text").value.trim();
+    if (!text) { fail("Paste an email, a link or an ISSN first."); $("text").focus(); return; }
+    run(chosenCase && chosenCase.text === text ? { "case": chosenCase.id } : { text: text });
+  });
+  $("text").addEventListener("input", function () { document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); });
+
+  fetch("/api/cases").then(function (r) { return r.json(); }).then(function (j) {
+    var box = $("chips"); box.textContent = "";
+    j.cases.forEach(function (c) {
+      var b = el("button", "chip"); b.type = "button"; b.setAttribute("aria-pressed", "false");
+      b.appendChild(document.createTextNode(c.label)); b.appendChild(el("small", null, c.hint));
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true"); chosenCase = c; $("text").value = c.text; run({ "case": c.id });
+      });
+      box.appendChild(b);
+    });
+    if (!j.cases.length) box.appendChild(el("span", "hint", "No samples are bundled."));
+  }).catch(function () { $("chips").textContent = ""; $("chips").appendChild(el("span", "hint", "Samples could not be loaded. You can still paste your own text.")); });
+})();
+</script>
+</body>
+</html>

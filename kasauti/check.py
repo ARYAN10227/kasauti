@@ -52,20 +52,24 @@ def _lookup_issn(f, code, pool):
     return j
 
 
-def check(text, fetcher=None, use_list=True, extra_titles=()):
-    """Check an email, a link or an ISSN. extra_titles come from the AI reader, already validated."""
+def check(text, fetcher=None, use_list=True, extra_titles=(), rw_data=None):
+    """Check an email, a link or an ISSN.
+
+    extra_titles come from the AI reader, already validated. rw_data replaces the live
+    clone list (the saved demo cases pass the few entries they need).
+    """
     f = fetcher or sources.Fetcher()
     fields = reader.read((text or "")[:MAX_TEXT])
     titles = list(extra_titles) + [t for t in fields["titles"] if t not in extra_titles]
 
     with ThreadPoolExecutor(8) as pool:
-        rw_job = pool.submit(sources.hijack_list, f) if use_list else None
+        rw_job = pool.submit(sources.hijack_list, f) if use_list and rw_data is None else None
         codes = fields["issns"]
         valid = [c for c in codes if issn.is_valid(c)]
         journal_jobs = [(c, pool.submit(_lookup_issn, f, c, pool)) for c in valid[:2]]
 
         hosts = fields["hosts"] or fields["mail_hosts"]
-        rw = rw_job.result() if rw_job else {"available": False, "entries": []}
+        rw = rw_job.result() if rw_job else (rw_data or {"available": False, "entries": []})
         rw = dict(rw, page=sources.RW_PAGE)
 
         listed = next((e for h in hosts for e in rw["entries"] if h in e["clone_hosts"]), None)
