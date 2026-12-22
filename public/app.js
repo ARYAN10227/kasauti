@@ -53,7 +53,11 @@
     var go = $("go"); go.disabled = true;
     $("status").textContent = ""; $("status").appendChild(el("span", "spinner")); $("status").appendChild(document.createTextNode(payload.case ? "Replaying the saved answers…" : "Asking the registries… this takes a few seconds."));
     fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
-      .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
+      .then(function (res) {
+        // The firewall in front refuses a flood of checks with a page that is not JSON.
+        if (res.status === 403 || res.status === 429) return res.json().catch(function () { return {}; }).then(function (j) { return { ok: false, j: { error: j.error || "Too many checks from your connection. Wait a minute and try again." } }; });
+        return res.json().then(function (j) { return { ok: res.ok, j: j }; });
+      })
       .then(function (x) { if (!x.ok) { fail(x.j.error || "Something went wrong. Try again."); } else { show(x.j); } })
       .catch(function () { fail("Could not reach Kasauti. Check your connection and try again."); })
       .then(function () { go.disabled = false; $("status").textContent = ""; });
