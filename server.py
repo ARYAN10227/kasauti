@@ -8,7 +8,7 @@ sys.path.insert(0, ROOT)
 from api.cases import handler as CasesHandler  # noqa: E402
 from api.check import handler as CheckHandler  # noqa: E402
 
-STATIC = {"/": "index.html", "/index.html": "index.html", "/favicon.svg": "favicon.svg", "/og.png": "og.png"}
+STATIC = {"/": "index.html", "/index.html": "index.html", "/favicon.svg": "favicon.svg", "/og.png": "og.png", "/app.js": "app.js"}
 
 
 class Handler(SimpleHTTPRequestHandler):

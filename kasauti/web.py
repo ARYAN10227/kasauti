@@ -1,6 +1,7 @@
 """The two endpoints, as plain functions. server.py and api/*.py are thin wrappers."""
 import json
 import os
+import sys
 
 from . import ai
 from . import check as checker
@@ -40,12 +41,21 @@ def cases():
 
 
 def run_check(body):
+    """The endpoint. An unexpected failure becomes a plain message, never a stack trace."""
+    try:
+        return _run_check(body)
+    except Exception as e:  # the type only: the message could repeat what a visitor pasted
+        print("check failed:", type(e).__name__, file=sys.stderr)
+        return 500, {"error": "Something went wrong on our side. Try again in a minute."}
+
+
+def _run_check(body):
     """body: {'text': ...} for a live check, or {'case': id} to replay a saved one."""
     if len(body) > MAX_BODY:
         return 413, {"error": "That is too long. Paste just the email, up to about 60,000 characters."}
     try:
         req = json.loads(body or b"{}")
-    except ValueError:
+    except (ValueError, RecursionError):  # thousands of nested brackets
         return 400, {"error": "The request was not valid JSON."}
     if not isinstance(req, dict):
         return 400, {"error": "The request was not valid JSON."}
