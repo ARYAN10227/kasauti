@@ -1,0 +1,19 @@
+{
+ "ran": "2026-12-22 20:41 IST",
+ "list_updated": "November 9, 2026",
+ "entries": 486,
+ "summary": {
+  "clone": {
+   "unconfirmed": 315,
+   "likely_clone": 154,
+   "match": 17,
+   "total": 486
+  },
+  "original": {
+   "match": 86,
+   "unconfirmed": 103,
+   "likely_clone": 10,
+   "total": 199
+  }
+ }
+}

@@ -80,4 +80,7 @@ if __name__ == "__main__":
            "summary": summary, "results": results}
     with open(os.path.join(HERE, "results.json"), "w") as fh:
         json.dump(out, fh, indent=1)
+    # results.json repeats the list's sites row by row, so it stays out of the repo. The counts go in.
+    with open(os.path.join(HERE, "summary.json"), "w") as fh:
+        json.dump({k: out[k] for k in ("ran", "list_updated", "entries", "summary")}, fh, indent=1)
     print(json.dumps(summary, indent=1))

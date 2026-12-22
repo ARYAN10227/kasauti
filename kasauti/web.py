@@ -27,7 +27,12 @@ def cases():
             c = _load_case(name[:-5])
             if c:
                 out.append({k: c[k] for k in ("id", "label", "hint", "text", "recorded")})
-    return 200, {"cases": out}
+    try:
+        with open(os.path.join(os.path.dirname(CASES_DIR), "..", "backtest", "summary.json"), encoding="utf-8") as fh:
+            backtest = json.load(fh)
+    except (OSError, ValueError):
+        backtest = None
+    return 200, {"cases": out, "backtest": backtest}
 
 
 def run_check(body):

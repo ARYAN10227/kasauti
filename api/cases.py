@@ -14,6 +14,6 @@ class handler(BaseHTTPRequestHandler):
         payload = json.dumps(out).encode("utf-8")
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Cache-Control", "public, max-age=300")
+        self.send_header("Cache-Control", "public, max-age=60")
         self.end_headers()
         self.wfile.write(payload)

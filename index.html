@@ -189,6 +189,22 @@
       .then(function () { go.disabled = false; $("status").textContent = ""; });
   }
 
+  function backtest(b) {
+    var c = b.summary.clone, o = b.summary.original, body = $("bt-body");
+    var pct = function (n, t) { return (n || 0) + " of " + t + " (" + Math.round(100 * (n || 0) / t) + "%)"; };
+    body.appendChild(el("p", null, "A site on the Retraction Watch list is always called a clone, because the list is checked first. The harder question is a clone nobody has reported yet. So this test switches the list off and runs Kasauti on every listed clone, and on the real journals' own sites, using only the registry and domain-age rules."));
+    var wrap = el("div", "scroll"), t = el("table");
+    [["", "Known clones (" + c.total + ")", "Real journals' sites (" + o.total + ")"],
+     ["Called a probable clone", pct(c.likely_clone, c.total) + " caught", pct(o.likely_clone, o.total) + " false alarms"],
+     ["Called the registered site", pct(c.match, c.total) + " wrongly passed", pct(o.match, o.total) + " confirmed"],
+     ["Can't confirm", pct(c.unconfirmed, c.total), pct(o.unconfirmed, o.total)]
+    ].forEach(function (r, i) { var tr = el("tr"); r.forEach(function (x, k) { tr.appendChild(el(i === 0 || k === 0 ? "th" : "td", k ? "num" : null, x)); }); t.appendChild(tr); });
+    wrap.appendChild(t); body.appendChild(wrap);
+    body.appendChild(el("p", null, "The trade-off: Kasauti says \u201ccan't confirm\u201d far more often than it guesses. The " + (c.match || 0) + " wrong passes are the worst result here. In each one a registry holds the clone's address as the journal's home page, so the check agreed with a record that was already wrong. With the list switched back on, all " + c.total + " are caught."));
+    body.appendChild(el("p", "hint", "Run on " + b.ran + " against the list as updated " + b.list_updated + " (" + b.entries + " entries). Only entries with a usable address for the real journal are in the second column. Reproduce it with python3 backtest/run.py."));
+    $("backtest").hidden = false;
+  }
+
   $("go").addEventListener("click", function () {
     var text = $("text").value.trim();
     if (!text) { fail("Paste an email, a link or an ISSN first."); $("text").focus(); return; }
@@ -208,6 +224,7 @@
       box.appendChild(b);
     });
     if (!j.cases.length) box.appendChild(el("span", "hint", "No samples are bundled."));
+    if (j.backtest) backtest(j.backtest);
   }).catch(function () { $("chips").textContent = ""; $("chips").appendChild(el("span", "hint", "Samples could not be loaded. You can still paste your own text.")); });
 })();
 </script>
