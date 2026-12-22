@@ -4,6 +4,10 @@
 
 **Live:** https://kasauti-two.vercel.app (no sign-up, three sample emails ready to click, answers in English or Hindi)
 
+**Video (2:32):** https://youtu.be/34fINbMamlE
+
+[![Watch the Kasauti demo video](docs/video.png)](https://youtu.be/34fINbMamlE)
+
 ![Kasauti calling btmsjournal.com a clone, with its evidence listed underneath](docs/clone.png)
 
 A cloned journal copies a real journal's name and ISSN onto its own website, "accepts" papers within days and collects the publishing fee. The real journal has never heard of the paper.
@@ -37,7 +41,7 @@ Rules in code decide the answer. AI does two smaller jobs:
 
 That last check came from testing. The model turned "probably not the real journal" into "is not the real journal", and once called a payment request "likely fraudulent" when the email never mentioned a payment. Both kinds of sentence are now dropped, and each has a test. When the AI's text is dropped or no model answers, you still get the answer and the evidence.
 
-**In Hindi too.** Many of the scholars this is for read Hindi more easily than English. Click **हिंदी** and the AI writes the explanation in Hindi from the same findings. Code checks it the same way, and reads Hindi digits as numbers. It also drops Hindi text that accuses anyone, loses the word शायद (probably) or takes a side when the answer is "can't confirm". The Hindi answer line and advice are fixed translations of ours, and the evidence stays in English so you can match it with the sources.
+**In Hindi too.** Click **हिंदी** and the AI writes the explanation in Hindi from the same findings. Code checks it the same way, and reads Hindi digits as numbers. It also drops Hindi text that accuses anyone, loses the word शायद (probably) or takes a side when the answer is "can't confirm". The Hindi answer line and advice are fixed translations of ours, and the evidence stays in English so you can match it with the sources.
 
 The models are `gpt-oss-120b` and `gpt-oss-20b`, run by Groq.
 
@@ -45,11 +49,11 @@ The models are `gpt-oss-120b` and `gpt-oss-20b`, run by Groq.
 
 | Area | What we decided and did | Where AI helped |
 |---|---|---|
-| Idea and scope | Picked the problem, approved the scope, and chose to pitch on sourced proof | Claude Code researched the problem and proposed options |
-| Code and tests | Reviewed the design and approved each stage and each public step | Claude Code drafted most of the code and tests to our brief |
-| Numbers | Chose to publish every result, including the chatbot beating our rules | Claude Code wrote and ran the backtest scripts |
-| Hindi | Aryan reads the Hindi wording as a Hindi speaker | Claude Code drafted the fixed Hindi lines; the Groq model writes the Hindi explanation |
-| Video | Chose the script and the voice | The narration is an AI clone of Aryan's own voice |
+| Idea and scope | Aryan picked the idea, approved the scope and agreed to pitch on sourced proof | Claude Code researched the problem and proposed options |
+| Code and tests | Approved the scope and each public step; Akash helped with the front end, Arka with testing | Claude Code drafted most of the code and tests to our brief |
+| Numbers | Agreed to publish every result, including the chatbot beating our rules | Claude Code wrote and ran the backtest scripts |
+| Hindi | Approved adding it | Claude Code drafted the fixed Hindi lines; the Groq model writes the Hindi explanation |
+| Video | Chose the voice, approved the Hindi scene and published it | Claude Code drafted the script and recorded the screen; the narration is an AI clone of Aryan's own voice |
 
 ## How well it works
 
@@ -142,6 +146,12 @@ Kasauti has no database and does not store what you paste. To limit abuse, the s
 
 ## Team
 
-[Aryan Raj](https://github.com/ARYAN10227), [Akash Deep](https://github.com/akashdeep62992-star) and [Arka Prabha](https://github.com/Arzentavis). Built for SLAY HACKS 2026.
+| Who | What they did |
+|---|---|
+| [Aryan Raj](https://github.com/ARYAN10227) | Team lead: the idea, backend, testing, deployment and the video |
+| [Akash Deep](https://github.com/akashdeep62992-star) | Helped with the front end and deployment |
+| [Arka Prabha](https://github.com/Arzentavis) | Helped with testing |
+
+Built for SLAY HACKS 2026.
 
 MIT licence.
