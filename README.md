@@ -2,7 +2,9 @@
 
 **Is this journal the real one?** Paste a journal's acceptance email, a link or an ISSN. Kasauti checks the site against the journal's registered record and the Retraction Watch list of cloned journals, and shows the evidence for its answer.
 
-Built for SLAY HACKS 2026. A fuller README, the live link and the demo video are on the way.
+**Live:** https://kasauti-two.vercel.app
+
+Built for SLAY HACKS 2026. A fuller README and the demo video are on the way.
 
 ## Run it
 

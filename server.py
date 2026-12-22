@@ -27,7 +27,7 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_error(404)
 
     def translate_path(self, path):
-        return os.path.join(ROOT, path.lstrip("/"))
+        return os.path.join(ROOT, "public", path.lstrip("/"))
 
 
 if __name__ == "__main__":

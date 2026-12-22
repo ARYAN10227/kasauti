@@ -2,7 +2,7 @@
 
 Paste a journal's acceptance email, a link or an ISSN. Kasauti says whether the site is the journal's real one or a clone.
 
-- Stack: Python standard library only (no pip installs), one `index.html`, one Vercel Python function in `api/`.
+- Stack: Python standard library only (no pip installs), one page in `public/`, one Vercel Python function in `api/`.
 - `kasauti/verdict.py` holds the rules and stays pure: no network, no AI. One test per rule in `tests/`.
 - Code decides the verdict. AI may only read text into fields and word the explanation, and code checks what it returns.
 - Run tests: `python3 -m unittest discover tests`. Run locally: `python3 server.py`.

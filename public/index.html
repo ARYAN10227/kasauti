@@ -7,7 +7,7 @@
 <meta name="description" content="Paste a journal's acceptance email. Kasauti checks the site against the journal's registered record and the Retraction Watch list of cloned journals, and shows its evidence.">
 <meta property="og:title" content="Kasauti: is this journal the real one?">
 <meta property="og:description" content="Paste the acceptance email before you pay. Kasauti tells you if the journal's site is real or a clone, with the evidence.">
-<meta property="og:image" content="/og.png">
+<meta property="og:image" content="https://kasauti-two.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>
@@ -84,7 +84,7 @@
 <main class="wrap">
   <section class="panel" aria-labelledby="try">
     <h2 id="try">Check an email, a link or an ISSN</h2>
-    <div class="hint">Try a recorded case:</div>
+    <div class="hint">Try a sample. We wrote these emails; the sites, journals and registry answers are real:</div>
     <div class="chips" id="chips" role="group" aria-label="Sample cases"><span class="hint" id="chips-loading">Loading samples…</span></div>
     <label for="text" class="hint">Or paste your own. Nothing you paste is stored.</label>
     <textarea id="text" maxlength="60000" placeholder="Dear Author, we are pleased to inform you that your manuscript has been accepted…" spellcheck="false"></textarea>
@@ -171,7 +171,7 @@
     if (r.read.titles && r.read.titles.length) bits.push("name \u201c" + r.read.titles[0] + "\u201d");
     if (r.read.fees.length) bits.push("fee " + r.read.fees.join(", "));
     $("read").textContent = (bits.length ? "Read from your text: " + bits.join(" · ") + ". " : "Kasauti found no site, ISSN or journal name in that text. ") +
-      (r.replayed ? "This is a recorded case: the answers were saved on " + r.replayed + " so it replays the same way every time." :
+      (r.replayed ? "This is a sample email we wrote. The registry answers were saved on " + r.replayed + ", so it replays the same way every time." :
         (r.list_updated ? "Clone list last updated " + r.list_updated + "." : ""));
     $("result").hidden = false;
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -181,7 +181,7 @@
 
   function run(payload) {
     var go = $("go"); go.disabled = true;
-    $("status").innerHTML = ""; $("status").appendChild(el("span", "spinner")); $("status").appendChild(document.createTextNode(payload.case ? "Replaying the recorded case…" : "Asking the registries… this takes a few seconds."));
+    $("status").innerHTML = ""; $("status").appendChild(el("span", "spinner")); $("status").appendChild(document.createTextNode(payload.case ? "Replaying the saved answers…" : "Asking the registries… this takes a few seconds."));
     fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (res) { return res.json().then(function (j) { return { ok: res.ok, j: j }; }); })
       .then(function (x) { if (!x.ok) { fail(x.j.error || "Something went wrong. Try again."); } else { show(x.j); } })
