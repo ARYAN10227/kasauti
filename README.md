@@ -102,7 +102,7 @@ python3 backtest/chatbot.py          # the chatbot comparison, needs Claude Code
 ## How it is built
 
 ```mermaid
-flowchart LR
+flowchart TD
     E[Email, link or ISSN] --> R[reader.py<br>finds site, ISSN, name]
     R -- no name found --> T[ai.py<br>AI finds the name]
     T -- kept only if it is in the email --> C
