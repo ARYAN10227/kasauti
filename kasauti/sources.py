@@ -156,6 +156,21 @@ _RDAP_DIRECT = {
 }
 
 
+RDAP_LIST = "https://data.iana.org/rdap/dns.json"
+_rdap_tlds = set()
+
+
+def _publishes_dates(f, tld):
+    """Does this ending's registry answer date lookups at all? Many countries' registries (.de, .ir) don't."""
+    if tld in _RDAP_DIRECT:
+        return True
+    if not _rdap_tlds:
+        status, j = f.get(RDAP_LIST)
+        if status == 200 and j:
+            _rdap_tlds.update(t.lower() for s in j.get("services", []) for t in s[0])
+    return tld in _rdap_tlds
+
+
 def rdap(f, domain):
     """When was this domain registered? status: found, not_registered or error."""
     tld = domain.rsplit(".", 1)[-1]
@@ -170,8 +185,8 @@ def rdap(f, domain):
                         if e.get("eventAction") == "registration"), None)
             if reg:
                 return {"status": "found", "registered": reg, "link": url}
-        if status == 404:
-            return {"status": "not_registered", "link": url}
+        if status == 404:  # "no such domain", or only "no such registry": the second proves nothing
+            return {"status": "not_registered", "link": url} if _publishes_dates(f, tld) else {"status": "error"}
     return {"status": "error"}
 
 

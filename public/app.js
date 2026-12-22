@@ -5,6 +5,17 @@
   var $ = function (id) { return document.getElementById(id); };
   var LABELS_HI = { clone: "क्लोन", likely_clone: "शायद क्लोन", match: "रिकॉर्ड से मेल खाती है", unconfirmed: "पक्का नहीं कह सकते" };
   var SAID = { en: "Worded by AI from the evidence below, then checked by code. The verdict comes from the rules.", hi: "AI ने नीचे दिए सबूतों से लिखा, फिर कोड ने जाँचा। फ़ैसला नियमों का है।" };
+  var HI = {
+    "Paste an email, a link or an ISSN first.": "पहले ईमेल, लिंक या ISSN पेस्ट कीजिए।",
+    "That is too long. Paste just the email.": "यह बहुत लंबा है। सिर्फ़ ईमेल पेस्ट कीजिए।",
+    "Too many checks from your connection. Wait a minute and try again.": "आपके कनेक्शन से बहुत ज़्यादा जाँच हुई हैं। एक मिनट रुककर फिर कोशिश कीजिए।",
+    "Something went wrong on our side. Try again in a minute.": "हमारी तरफ़ से कोई गड़बड़ी हुई। एक मिनट बाद फिर कोशिश कीजिए।",
+    "Could not reach Kasauti. Check your connection and try again.": "Kasauti से संपर्क नहीं हो पाया। अपना इंटरनेट देखकर फिर कोशिश कीजिए।",
+    "The registries are taking too long. Try again in a minute.": "रजिस्ट्रियों से जवाब आने में बहुत देर हो रही है। एक मिनट बाद फिर कोशिश कीजिए।",
+    "Replaying the saved answers…": "सहेजे हुए जवाब दिखाए जा रहे हैं…",
+    "Asking the registries… this takes a few seconds.": "रजिस्ट्रियों से पूछा जा रहा है… कुछ सेकंड लगेंगे।"
+  };
+  var say = function (s) { return lang === "hi" && HI[s] || s; };
   var chosenCase = null, lang = "en", last = null;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
@@ -46,21 +57,22 @@
     $("result").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
-  function fail(msg) { $("result").hidden = true; var e = $("error"); e.textContent = msg; e.hidden = false; }
+  function fail(msg) { $("result").hidden = true; var e = $("error"); e.textContent = say(msg); e.lang = lang; e.hidden = false; }
 
   function run(payload) {
     last = payload; payload = Object.assign({ lang: lang }, payload);
     var go = $("go"); go.disabled = true;
-    $("status").textContent = ""; $("status").appendChild(el("span", "spinner")); $("status").appendChild(document.createTextNode(payload.case ? "Replaying the saved answers…" : "Asking the registries… this takes a few seconds."));
-    fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
+    $("status").textContent = ""; $("status").appendChild(el("span", "spinner")); $("status").appendChild(document.createTextNode(say(payload.case ? "Replaying the saved answers…" : "Asking the registries… this takes a few seconds.")));
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 35000);
+    fetch("/api/check", { signal: stop.signal, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
       .then(function (res) {
         // The firewall in front refuses a flood of checks with a page that is not JSON.
         if (res.status === 403 || res.status === 429) return res.json().catch(function () { return {}; }).then(function (j) { return { ok: false, j: { error: j.error || "Too many checks from your connection. Wait a minute and try again." } }; });
         return res.json().then(function (j) { return { ok: res.ok, j: j }; });
       })
       .then(function (x) { if (!x.ok) { fail(x.j.error || "Something went wrong. Try again."); } else { show(x.j); } })
-      .catch(function () { fail("Could not reach Kasauti. Check your connection and try again."); })
-      .then(function () { go.disabled = false; $("status").textContent = ""; });
+      .catch(function () { fail(stop.signal.aborted ? "The registries are taking too long. Try again in a minute." : "Could not reach Kasauti. Check your connection and try again."); })
+      .then(function () { clearTimeout(timer); go.disabled = false; $("status").textContent = ""; });
   }
 
   function table(rows) {

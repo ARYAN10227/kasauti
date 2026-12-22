@@ -41,7 +41,8 @@ _EXPLAIN = ("You explain a finished check to a worried PhD scholar in India who 
 
 _IN_HINDI = (" Write in simple, everyday Hindi in Devanagari script, the way you would speak to a student. "
              "Keep site names, web addresses and journal names exactly as given, in Latin letters, and write numbers with the digits 0-9. "
-             "For 'probably' use the word शायद.")
+             "For 'probably' use the word शायद. The word साइट is feminine: write जर्नल की साइट, दर्ज साइट है. "
+             "Say ज्ञात क्लोनों की सूची, not known-clone. Not being on that list does not show a site is genuine.")
 
 _MEANING = {
     "clone": "This site is a known clone of a real journal.",
@@ -100,7 +101,7 @@ def read_title(text, timeout=6):
 _FORBIDDEN = {
     "clone": r"\b(safe to pay|is (?:the )?(?:real|genuine|legitimate|official)|not a clone|may be|might be|possibly)\b",
     "likely_clone": r"\b(safe to pay|is (?:the )?genuine|not a clone|definitely|certainly|confirmed clone|is a (?:known )?clone|proven to be|is(?: not|n't) (?:the |a )?(?:real|genuine|legitimate|official|actual))\b",
-    "match": r"\b(is a clone|probable clone|likely a clone|fake|scam|high[- ]quality|reputable|trustworthy|safe to pay)\b",
+    "match": r"\b((?:is not|isn't|not considered) a clone|is a clone|probable clone|likely a clone|fake|scam|high[- ]quality|reputable|trustworthy|safe to pay)\b",
     "unconfirmed": r"\b(is a clone|is (?:the )?(?:real|genuine|legitimate|official) (?:site|journal)|fake|scam|safe to pay|definitely)\b",
 }
 

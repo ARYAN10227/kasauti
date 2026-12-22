@@ -207,5 +207,17 @@ class BareLink(unittest.TestCase):
         r = self.run_with("https://real-nature.org/")
         self.assertEqual((r["verdict"], r["journal"], r["advice_id"]), ("unconfirmed", None, "need_issn"))
 
+
+
+class NoSuchRegistry(unittest.TestCase):
+    def test_a_country_without_date_lookups_is_unknown_not_unregistered(self):
+        from kasauti import sources
+        listing = [200, {"services": [[["in"], ["https://x/"]]]}]
+        rec = {sources.RDAP_LIST: listing, "https://rdap.org/domain/google.de": [404, None], "https://rdap.org/domain/gone.in": [404, None]}
+        sources._rdap_tlds.clear()
+        self.assertEqual(sources.rdap(sources.Replay(rec), "google.de")["status"], "error")
+        self.assertEqual(sources.rdap(sources.Replay(rec), "gone.in")["status"], "not_registered")
+        sources._rdap_tlds.clear()
+
 if __name__ == "__main__":
     unittest.main()

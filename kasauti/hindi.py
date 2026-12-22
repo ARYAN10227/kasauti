@@ -87,6 +87,8 @@ def problem(said, verdict):
     elif verdict == "match":
         if any(w in s for w in _LABELS + ("भरोसेमंद", "विश्वसनीय", "प्रतिष्ठित", "उच्च गुणवत्ता", "अच्छी गुणवत्ता")):
             return "contradicts the verdict: judges the journal"
+        if re.search(r"क्लोन (?:साइट )?नहीं (?:है|हैं|मान|हो)", s):  # being off the list does not prove that
+            return "goes beyond the evidence: says it is not a clone"
     else:  # unconfirmed
         if any(w in s for w in _LABELS) or _SURE.search(s):
             return "contradicts the verdict: takes a side"

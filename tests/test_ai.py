@@ -132,6 +132,11 @@ class Hindi(unittest.TestCase):
     def test_real_site_may_not_be_called_good(self):
         self.assertIsNone(self.hi("btmsjournal.com इस जर्नल की दर्ज साइट है और यह एक प्रतिष्ठित जर्नल है, जो 1879 से छप रहा है।", "match"))
 
+    def test_off_the_list_is_not_proof_in_either_language(self):
+        self.assertIsNone(self.hi("btmsjournal.com इस जर्नल की दर्ज साइट है। यह सूची में नहीं है, इसलिए यह क्लोन नहीं माना जाता।", "match"))
+        self.assertTrue(self.hi("btmsjournal.com इस जर्नल की दर्ज साइट है। यह साइट ज्ञात क्लोनों की सूची में नहीं है।", "match"))
+        self.assertIsNone(ai.accept_explanation("btmsjournal.com is on record for the journal, so it is not a clone.", "match", FACTS))
+
     def test_every_verdict_has_hindi_wording(self):
         from kasauti import check, hindi
         self.assertEqual(set(hindi.ADVICE), set(check.ADVICE))
