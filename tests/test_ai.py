@@ -89,5 +89,54 @@ class Failure(unittest.TestCase):
             self.assertIsNone(ai.explain(RESULT))
 
 
+
+
+class Hindi(unittest.TestCase):
+    def hi(self, s, verdict="clone"):
+        return ai.accept_explanation(s, verdict, FACTS, "hi")
+
+    def test_grounded_hindi_passes(self):
+        self.assertTrue(self.hi("btmsjournal.com एक असली जर्नल का क्लोन है। इसका डोमेन 2024 में बना, जबकि जर्नल 1879 से छप रहा है।"))
+
+    def test_hindi_digits_are_checked_like_any_number(self):
+        self.assertTrue(self.hi("btmsjournal.com एक असली जर्नल का क्लोन है। इसका डोमेन २०२४ में बना, जबकि जर्नल १८७९ से छप रहा है।"))
+        self.assertIsNone(self.hi("btmsjournal.com एक असली जर्नल का क्लोन है और इसने ३०० शोधार्थियों को फँसाया है।"))
+
+    def test_invented_site_is_dropped(self):
+        self.assertIsNone(self.hi("btmsjournal.com एक असली जर्नल का क्लोन है। असली जर्नल के लिए realmath.org खोलिए।"))
+
+    def test_english_reply_is_dropped(self):
+        self.assertIsNone(self.hi("btmsjournal.com is a clone. Its domain dates from 2024, but the journal began in 1879."))
+
+    def test_fraud_and_money_words_are_dropped(self):
+        for s in ("btmsjournal.com एक क्लोन है और यह धोखाधड़ी करने वालों की फ़र्ज़ी साइट है, जो 2024 में बनी।",
+                  "btmsjournal.com एक असली जर्नल का क्लोन है, इसलिए कोई भुगतान मत कीजिए, यह 2024 में बनी साइट है।"):
+            self.assertIsNone(self.hi(s))
+
+    def test_probable_clone_must_keep_shayad_and_stay_unsure(self):
+        ok = "btmsjournal.com शायद असली जर्नल की साइट नहीं है, पर यह साबित नहीं हुआ है। इसका डोमेन 2024 में बना।"
+        self.assertTrue(self.hi(ok, "likely_clone"))
+        for bad in ("btmsjournal.com असली जर्नल की साइट नहीं है। इसका डोमेन 2024 में बना, जबकि जर्नल 1879 से है।",
+                    "btmsjournal.com शायद क्लोन है। यह निश्चित रूप से असली जर्नल की साइट से अलग है, डोमेन 2024 का है।",
+                    "btmsjournal.com शायद क्लोन है। यह असली जर्नल की साइट नहीं है, इसका डोमेन 2024 में बना।"):
+            self.assertIsNone(self.hi(bad, "likely_clone"), bad)
+
+    def test_known_clone_may_not_be_softened(self):
+        self.assertIsNone(self.hi("btmsjournal.com शायद एक असली जर्नल का क्लोन है। इसका डोमेन 2024 में बना।"))
+
+    def test_cant_confirm_may_not_take_a_side(self):
+        self.assertTrue(self.hi("रिकॉर्ड में इतनी जानकारी नहीं है कि कहा जा सके कि btmsjournal.com असली है या क्लोन।", "unconfirmed"))
+        self.assertIsNone(self.hi("btmsjournal.com एक क्लोन है। रिकॉर्ड में जर्नल 1879 से दर्ज है।", "unconfirmed"))
+
+    def test_real_site_may_not_be_called_good(self):
+        self.assertIsNone(self.hi("btmsjournal.com इस जर्नल की दर्ज साइट है और यह एक प्रतिष्ठित जर्नल है, जो 1879 से छप रहा है।", "match"))
+
+    def test_every_verdict_has_hindi_wording(self):
+        from kasauti import check, hindi
+        self.assertEqual(set(hindi.ADVICE), set(check.ADVICE))
+        for v, n in check.ADVICE.items():
+            self.assertEqual(len(hindi.ADVICE[v]), len(n))
+            self.assertIn("x.org", hindi.headline({"verdict": v, "site": "x.org", "headline": ""}))
+
 if __name__ == "__main__":
     unittest.main()

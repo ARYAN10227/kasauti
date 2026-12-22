@@ -6,6 +6,7 @@ import time
 
 from . import ai
 from . import check as checker
+from . import hindi
 from . import sources
 
 MAX_BODY = 64_000
@@ -65,6 +66,14 @@ def run_check(body, client=None):
         return 500, {"error": "Something went wrong on our side. Try again in a minute."}
 
 
+def _in(lang, out):
+    """The fixed wording in the visitor's language. The evidence rows stay as the rules wrote them."""
+    out["lang"] = lang
+    if lang == "hi":
+        out["hi"] = {"headline": hindi.headline(out), "advice": hindi.ADVICE[out["verdict"]]}
+    return out
+
+
 def _run_check(body, client=None):
     """body: {'text': ...} for a live check, or {'case': id} to replay a saved one."""
     if len(body) > MAX_BODY:
@@ -75,15 +84,17 @@ def _run_check(body, client=None):
         return 400, {"error": "The request was not valid JSON."}
     if not isinstance(req, dict):
         return 400, {"error": "The request was not valid JSON."}
+    lang = "hi" if req.get("lang") == "hi" else "en"
     if req.get("case"):
         case = _load_case(str(req["case"]))
         if not case:
             return 404, {"error": "No such sample case."}
         out = checker.check(case["text"], fetcher=sources.Replay(case["recording"]), rw_data=case["rw"])
         out["replayed"] = case["recorded"]
-        out["explanation"] = ai.accept_explanation(case.get("explanation"), out["verdict"], ai.facts_for(out))
+        saved = case.get("explanation_hi" if lang == "hi" else "explanation")
+        out["explanation"] = ai.accept_explanation(saved, out["verdict"], ai.facts_for(out), lang)
         out["ai_title"] = None
-        return 200, out
+        return 200, _in(lang, out)
     text = req.get("text")
     if not isinstance(text, str) or not text.strip():
         return 400, {"error": "Paste an email, a link or an ISSN first."}
@@ -98,6 +109,6 @@ def _run_check(body, client=None):
             if again["journal"]:
                 out = again
                 out["ai_title"] = title
-    out["explanation"] = ai.explain(out)
+    out["explanation"] = ai.explain(out, lang=lang)
     out["replayed"] = None
-    return 200, out
+    return 200, _in(lang, out)

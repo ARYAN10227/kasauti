@@ -43,6 +43,10 @@
   button.go { background: var(--stone); color: #fff; border: 0; border-radius: 8px; padding: 11px 22px; font: 600 16px/1 inherit; cursor: pointer; }
   button.go:hover { background: #000; } button.go:disabled { opacity: .55; cursor: wait; }
   .hint { color: var(--muted); font-size: 14px; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .lang-btn { border: 0; background: #fff; padding: 9px 14px; font: inherit; font-size: 14.5px; cursor: pointer; color: var(--ink); }
+  .lang-btn[aria-pressed="true"] { background: var(--stone); color: #fff; }
+  .lang-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
   .verdict { border-radius: 12px; padding: 18px 20px; border: 1px solid; margin-bottom: 16px; }
   .verdict .label { font: 700 13px/1 inherit; letter-spacing: 1.2px; text-transform: uppercase; }
   .verdict .headline { font: 700 24px/1.25 Georgia, serif; margin: 8px 0 4px; overflow-wrap: anywhere; }
@@ -91,6 +95,7 @@
     <textarea id="text" maxlength="60000" placeholder="Dear Author, we are pleased to inform you that your manuscript has been accepted…" spellcheck="false"></textarea>
     <div class="row">
       <button class="go" id="go" type="button">Check it</button>
+      <span class="lang" role="group" aria-label="Language of the answer"><button class="lang-btn" id="lang-en" type="button" aria-pressed="true">English</button><button class="lang-btn" id="lang-hi" type="button" aria-pressed="false" lang="hi">हिंदी</button></span>
       <span class="hint" id="status" role="status" aria-live="polite"></span>
     </div>
   </section>
@@ -100,14 +105,15 @@
       <div class="label" id="v-label"></div>
       <div class="headline" id="v-headline"></div>
       <p class="real" id="v-real" hidden></p>
-      <div class="said" id="v-said" hidden><p id="v-said-text"></p><span class="hint">Worded by AI from the evidence below, then checked by code. The verdict comes from the rules.</span></div>
+      <div class="said" id="v-said" hidden><p id="v-said-text"></p><span class="hint" id="said-hint">Worded by AI from the evidence below, then checked by code. The verdict comes from the rules.</span></div>
     </div>
     <div class="panel">
       <h2>What Kasauti found</h2>
+      <p class="hint" id="ev-note" lang="hi" hidden>सबूत अंग्रेज़ी में ही रखे गए हैं, ताकि आप उन्हें स्रोत से मिला सकें।</p>
       <ul class="evidence" id="evidence"></ul>
     </div>
     <div class="panel">
-      <h2>What to do now</h2>
+      <h2 id="adv-h">What to do now</h2>
       <ol class="advice" id="advice"></ol>
       <p class="read" id="read"></p>
     </div>

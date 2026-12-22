@@ -42,5 +42,19 @@ class RateLimit(unittest.TestCase):
         self.assertEqual(web.run_check(b'{"case": "1-clone"}', client="a")[0], 200)
         self.assertEqual(web.run_check(b'{"text": "hello"}', client="a")[0], 429)
 
+
+
+class Language(unittest.TestCase):
+    def test_hindi_changes_the_wording_and_nothing_else(self):
+        en = web.run_check(b'{"case": "1-clone"}')[1]
+        hi = web.run_check(b'{"case": "1-clone", "lang": "hi"}')[1]
+        self.assertEqual((hi["verdict"], hi["rows"], hi["real_site"]), (en["verdict"], en["rows"], en["real_site"]))
+        self.assertIn(en["site"], hi["hi"]["headline"])
+        self.assertEqual(len(hi["hi"]["advice"]), len(en["advice"]))
+        self.assertNotIn("hi", en)
+
+    def test_unknown_language_falls_back_to_english(self):
+        self.assertEqual(web.run_check(b'{"case": "1-clone", "lang": "xx"}')[1]["lang"], "en")
+
 if __name__ == "__main__":
     unittest.main()

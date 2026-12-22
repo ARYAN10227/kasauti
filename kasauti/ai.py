@@ -20,7 +20,7 @@ import sys
 import urllib.error
 import urllib.request
 
-from . import domains, sources
+from . import domains, hindi, sources
 
 BASE_URL = "https://api.groq.com/openai/v1"
 MODEL = "openai/gpt-oss-120b"        # words the explanation
@@ -38,6 +38,10 @@ _EXPLAIN = ("You explain a finished check to a worried PhD scholar in India who 
             "Do not add any site, date or number that is not in the facts. "
             "If the verdict says probably, say probably. Do not mention payments, fraud or anyone's motives. "
             'Reply with JSON only: {"explanation": "..."}')
+
+_IN_HINDI = (" Write in simple, everyday Hindi in Devanagari script, the way you would speak to a student. "
+             "Keep site names, web addresses and journal names exactly as given, in Latin letters, and write numbers with the digits 0-9. "
+             "For 'probably' use the word शायद.")
 
 _MEANING = {
     "clone": "This site is a known clone of a real journal.",
@@ -112,16 +116,18 @@ _HEDGE = re.compile(r"\b(?:whether|if)\b" + _REST +
                     r"(?:confirm\w*|prove\w*|definite\w*|certain\w*|say|tell|determine\w*)\b" + _REST, re.I)
 
 
-def accept_explanation(said, verdict, facts):
+def accept_explanation(said, verdict, facts, lang="en"):
     """The explanation, if it only says what the evidence says. Otherwise None."""
-    return _judge(said, verdict, facts)[0]
+    return _judge(said, verdict, facts, lang)[0]
 
 
-def _judge(said, verdict, facts):
+def _judge(said, verdict, facts, lang="en"):
     """(accepted text or None, why it was dropped)."""
     if not isinstance(said, str):
         return None, "no text"
     said = _squash(said.replace("\u2011", "-"))  # models like non-breaking hyphens, which break addresses
+    if lang == "hi":
+        said = said.translate(hindi.DIGITS)  # so the number check below reads Hindi digits too
     if not 20 <= len(said) <= 600 or re.search(r"[<>{}\[\]*#]", said):
         return None, "length or markup"
     if any(u.rstrip(".,;:)") not in facts for u in re.findall(r"https?://\S+", said)):
@@ -136,7 +142,11 @@ def _judge(said, verdict, facts):
     over = _OVERREACH.search(said)
     if over:
         return None, "goes beyond the evidence: " + over.group(0)
-    if verdict == "likely_clone" and not re.search(r"\b(?:probably|likely)\b", said, re.I):
+    if lang == "hi":
+        why = hindi.problem(said, verdict)
+        if why:
+            return None, why
+    elif verdict == "likely_clone" and not re.search(r"\b(?:probably|likely)\b", said, re.I):
         return None, "dropped the word probably"
     if clash:
         return None, "contradicts the verdict: " + clash.group(0)
@@ -156,13 +166,14 @@ def facts_for(result):
                       f"Real site: {result['real_site'] or 'not on record'}"] + rows)
 
 
-def explain(result, timeout=8):
+def explain(result, timeout=8, lang="en"):
     """The model never sees the email here, only our own evidence rows."""
     if not configured():
         return None
     facts = facts_for(result)
-    out = _chat(os.environ.get("AI_MODEL", MODEL), _EXPLAIN, facts, timeout)
-    said, why = _judge((out or {}).get("explanation"), result["verdict"], facts)
+    system = _EXPLAIN.replace(" Reply with JSON only", _IN_HINDI + " Reply with JSON only") if lang == "hi" else _EXPLAIN
+    out = _chat(os.environ.get("AI_MODEL", MODEL), system, facts, timeout)
+    said, why = _judge((out or {}).get("explanation"), result["verdict"], facts, lang)
     if why:  # the reason only, never the text, so nothing a visitor pasted reaches the logs
         print("explanation dropped:", why, file=sys.stderr)
     return said

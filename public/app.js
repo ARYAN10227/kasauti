@@ -3,7 +3,9 @@
   var LABELS = { clone: "Clone", likely_clone: "Probably a clone", match: "Matches the record", unconfirmed: "Can't confirm" };
   var MARK = { bad: "✕", warn: "!", good: "✓", neutral: "·", unknown: "?", note: "i" };
   var $ = function (id) { return document.getElementById(id); };
-  var chosenCase = null;
+  var LABELS_HI = { clone: "क्लोन", likely_clone: "शायद क्लोन", match: "रिकॉर्ड से मेल खाती है", unconfirmed: "पक्का नहीं कह सकते" };
+  var SAID = { en: "Worded by AI from the evidence below, then checked by code. The verdict comes from the rules.", hi: "AI ने नीचे दिए सबूतों से लिखा, फिर कोड ने जाँचा। फ़ैसला नियमों का है।" };
+  var chosenCase = null, lang = "en", last = null;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function safeLink(url, text) {
@@ -14,10 +16,14 @@
   function show(r) {
     $("error").hidden = true;
     $("verdict").className = "verdict v-" + r.verdict;
-    $("v-label").textContent = LABELS[r.verdict] || r.verdict;
-    $("v-headline").textContent = r.headline;
+    var hi = r.lang === "hi" && r.hi;
+    $("verdict").lang = hi ? "hi" : "en"; $("advice").lang = hi ? "hi" : "en";
+    $("v-label").textContent = (hi ? LABELS_HI : LABELS)[r.verdict] || r.verdict;
+    $("v-headline").textContent = hi ? r.hi.headline : r.headline;
+    $("said-hint").textContent = SAID[hi ? "hi" : "en"]; $("ev-note").hidden = !hi;
+    $("adv-h").textContent = hi ? "अब क्या करें" : "What to do now";
     var real = $("v-real"); real.textContent = ""; real.hidden = !r.real_site || r.verdict === "match";
-    if (!real.hidden) { real.appendChild(document.createTextNode((r.journal ? r.journal + " is registered at " : "Registered site: "))); real.appendChild(safeLink(r.real_site)); }
+    if (!real.hidden) { real.appendChild(document.createTextNode(hi ? (r.journal ? r.journal + " की दर्ज साइट: " : "दर्ज साइट: ") : (r.journal ? r.journal + " is registered at " : "Registered site: "))); real.appendChild(safeLink(r.real_site)); }
     $("v-said").hidden = !r.explanation; $("v-said-text").textContent = r.explanation || "";
     var ev = $("evidence"); ev.textContent = "";
     r.rows.forEach(function (row) {
@@ -26,7 +32,7 @@
       if (row.link && /^https?:/i.test(row.link)) { var s = el("div", "ev-src"); s.appendChild(safeLink(row.link, "See the source")); body.appendChild(s); }
       li.appendChild(body); ev.appendChild(li);
     });
-    var adv = $("advice"); adv.textContent = ""; (r.advice || []).forEach(function (a) { adv.appendChild(el("li", null, a)); });
+    var adv = $("advice"); adv.textContent = ""; (hi ? r.hi.advice : r.advice || []).forEach(function (a) { adv.appendChild(el("li", null, a)); });
     var bits = [];
     if (r.read.hosts.length) bits.push("site " + r.read.hosts.join(", "));
     if (r.read.issns.length) bits.push("ISSN " + r.read.issns.join(", "));
@@ -43,6 +49,7 @@
   function fail(msg) { $("result").hidden = true; var e = $("error"); e.textContent = msg; e.hidden = false; }
 
   function run(payload) {
+    last = payload; payload = Object.assign({ lang: lang }, payload);
     var go = $("go"); go.disabled = true;
     $("status").textContent = ""; $("status").appendChild(el("span", "spinner")); $("status").appendChild(document.createTextNode(payload.case ? "Replaying the saved answers…" : "Asking the registries… this takes a few seconds."));
     fetch("/api/check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) })
@@ -91,6 +98,13 @@
     var text = $("text").value.trim();
     if (!text) { fail("Paste an email, a link or an ISSN first."); $("text").focus(); return; }
     run(chosenCase && chosenCase.text === text ? { "case": chosenCase.id } : { text: text });
+  });
+  ["en", "hi"].forEach(function (code) {
+    $("lang-" + code).addEventListener("click", function () {
+      if (lang === code) return;
+      lang = code; $("lang-en").setAttribute("aria-pressed", String(code === "en")); $("lang-hi").setAttribute("aria-pressed", String(code === "hi"));
+      if (last && !$("result").hidden) run(last);  // show the same check again in the other language
+    });
   });
   $("text").addEventListener("input", function () { document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); }); });
 
