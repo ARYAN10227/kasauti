@@ -43,7 +43,7 @@ That last check came from testing. The model turned "probably not the real journ
 
 **In Hindi too.** Click **हिंदी** and the AI writes the explanation in Hindi from the same findings. Code checks it the same way, and reads Hindi digits as numbers. It also drops Hindi text that accuses anyone, loses the word शायद (probably) or takes a side when the answer is "can't confirm". The Hindi answer line and advice are fixed translations of ours, and the evidence stays in English so you can match it with the sources.
 
-The models are `gpt-oss-120b` and `gpt-oss-20b`, run by Groq.
+The models are `gpt-oss-120b` and `gpt-oss-20b`, run by Groq. When one has used up its free daily quota, or its text fails the check, the next one is asked, with `qwen3.8-27b` last.
 
 ### How we used AI to build it
 

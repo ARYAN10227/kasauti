@@ -15,6 +15,7 @@
     "Replaying the saved answers…": "सहेजे हुए जवाब दिखाए जा रहे हैं…",
     "Asking the registries… this takes a few seconds.": "रजिस्ट्रियों से पूछा जा रहा है… कुछ सेकंड लगेंगे।"
   };
+  var seen = {};  // answers already on this page, so switching language back does not ask again
   var say = function (s) { return lang === "hi" && HI[s] || s; };
   var chosenCase = null, lang = "en", last = null;
 
@@ -36,6 +37,8 @@
     var real = $("v-real"); real.textContent = ""; real.hidden = !r.real_site || r.verdict === "match";
     if (!real.hidden) { real.appendChild(document.createTextNode(hi ? (r.journal ? r.journal + " की दर्ज साइट: " : "दर्ज साइट: ") : (r.journal ? r.journal + " is registered at " : "Registered site: "))); real.appendChild(safeLink(r.real_site)); }
     $("v-said").hidden = !r.explanation; $("v-said-text").textContent = r.explanation || "";
+    $("no-ai").hidden = !!r.explanation;
+    $("no-ai").textContent = hi ? "AI की व्याख्या अभी उपलब्ध नहीं है। फ़ैसला और सबूत उसके बिना भी पूरे हैं।" : "The AI explanation isn't available right now. The answer and the evidence don't depend on it.";
     var ev = $("evidence"); ev.textContent = "";
     r.rows.forEach(function (row) {
       var li = el("li"); li.appendChild(el("span", "dot s-" + row.status, MARK[row.status] || "·"));
@@ -61,6 +64,8 @@
 
   function run(payload) {
     last = payload; payload = Object.assign({ lang: lang }, payload);
+    var key = JSON.stringify(payload);
+    if (seen[key]) { show(seen[key]); return; }
     var go = $("go"); go.disabled = true;
     $("status").textContent = ""; $("status").appendChild(el("span", "spinner")); $("status").appendChild(document.createTextNode(say(payload.case ? "Replaying the saved answers…" : "Asking the registries… this takes a few seconds.")));
     var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 35000);
@@ -70,7 +75,7 @@
         if (res.status === 403 || res.status === 429) return res.json().catch(function () { return {}; }).then(function (j) { return { ok: false, j: { error: j.error || "Too many checks from your connection. Wait a minute and try again." } }; });
         return res.json().then(function (j) { return { ok: res.ok, j: j }; });
       })
-      .then(function (x) { if (!x.ok) { fail(x.j.error || "Something went wrong. Try again."); } else { show(x.j); } })
+      .then(function (x) { if (!x.ok) { fail(x.j.error || "Something went wrong. Try again."); } else { if (x.j.explanation) seen[key] = x.j; show(x.j); } })
       .catch(function () { fail(stop.signal.aborted ? "The registries are taking too long. Try again in a minute." : "Could not reach Kasauti. Check your connection and try again."); })
       .then(function () { clearTimeout(timer); go.disabled = false; $("status").textContent = ""; });
   }

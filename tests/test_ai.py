@@ -91,6 +91,29 @@ class Failure(unittest.TestCase):
 
 
 
+class Backup(unittest.TestCase):
+    GOOD = {"explanation": "btmsjournal.com is a clone. Its domain dates from 2024, but the journal began in 1879."}
+
+    def ask(self, replies, **env):
+        asked = []
+        def chat(model, *a):
+            asked.append(model)
+            return replies[len(asked) - 1]
+        with mock.patch.dict(os.environ, {"AI_API_KEY": "x", **env}), mock.patch.object(ai, "_chat", chat):
+            return ai.explain(RESULT), asked
+
+    def test_next_model_is_asked_when_one_fails_or_overreaches(self):
+        said, asked = self.ask([None, {"explanation": "btmsjournal.com is a clone run by criminals who steal."}, self.GOOD])
+        self.assertTrue(said)
+        self.assertEqual(asked, [ai.MODEL, ai.READ_MODEL, ai.BACKUP_MODEL])
+
+    def test_stops_at_the_first_good_answer(self):
+        self.assertEqual(self.ask([self.GOOD])[1], [ai.MODEL])
+
+    def test_another_provider_is_never_asked_for_our_model_names(self):
+        self.assertEqual(self.ask([None], AI_BASE_URL="https://x", AI_MODEL="m")[1], ["m"])
+
+
 class Hindi(unittest.TestCase):
     def hi(self, s, verdict="clone"):
         return ai.accept_explanation(s, verdict, FACTS, "hi")
