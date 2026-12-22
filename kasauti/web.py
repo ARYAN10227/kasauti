@@ -2,6 +2,7 @@
 import json
 import os
 
+from . import ai
 from . import check as checker
 from . import sources
 
@@ -51,10 +52,21 @@ def run_check(body):
             return 404, {"error": "No such sample case."}
         out = checker.check(case["text"], fetcher=sources.Replay(case["recording"]), rw_data=case["rw"])
         out["replayed"] = case["recorded"]
+        out["explanation"] = ai.accept_explanation(case.get("explanation"), out["verdict"], ai.facts_for(out))
+        out["ai_title"] = None
         return 200, out
     text = req.get("text")
     if not isinstance(text, str) or not text.strip():
         return 400, {"error": "Paste an email, a link or an ISSN first."}
     out = checker.check(text)
+    out["ai_title"] = None
+    if not out["journal"]:  # the plain rules found no journal, so ask the AI reader for its name
+        title = ai.read_title(text)
+        if title and title not in out["read"]["titles"]:
+            again = checker.check(text, extra_titles=(title,))
+            if again["journal"]:
+                out = again
+                out["ai_title"] = title
+    out["explanation"] = ai.explain(out)
     out["replayed"] = None
     return 200, out

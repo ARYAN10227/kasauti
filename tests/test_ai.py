@@ -1,0 +1,65 @@
+"""What the AI layer lets through. No network: the model's reply is faked."""
+import os
+import unittest
+from unittest import mock
+
+from kasauti import ai
+
+EMAIL = "dear sir ur paper is selected for the bulletin des  sciences mathématiques, kindly deposit 4500 today"
+RESULT = {"verdict": "clone", "headline": "btmsjournal.com is a clone of a real journal.",
+          "real_site": "https://www.sciencedirect.com/journal/x",
+          "rows": [{"rule": "age", "title": "Domain registered in 2024, journal publishing since 1879", "detail": "Late."},
+                   {"rule": "pressure", "title": "Wording", "detail": "SECRET-FROM-EMAIL"}]}
+FACTS = ai.facts_for(RESULT)
+
+
+class Title(unittest.TestCase):
+    def test_title_must_be_in_the_text(self):
+        self.assertEqual(ai.accept_title("bulletin des sciences mathématiques", EMAIL), "bulletin des sciences mathématiques")
+        self.assertIsNone(ai.accept_title("Bulletin of Mathematical Sciences", EMAIL))
+
+    def test_bad_types_are_dropped(self):
+        for bad in (None, 7, ["x"], "", "a" * 500):
+            self.assertIsNone(ai.accept_title(bad, EMAIL))
+
+
+class Explanation(unittest.TestCase):
+    def ok(self, s, verdict="clone"):
+        return ai.accept_explanation(s, verdict, FACTS)
+
+    def test_grounded_text_passes(self):
+        self.assertTrue(self.ok("btmsjournal.com is a clone. Its domain dates from 2024, but the journal began in 1879."))
+
+    def test_invented_number_is_dropped(self):
+        self.assertIsNone(self.ok("btmsjournal.com is a clone that has cheated 300 scholars so far."))
+
+    def test_invented_site_is_dropped(self):
+        self.assertIsNone(self.ok("btmsjournal.com is a clone. Please use realmath.org for the journal."))
+
+    def test_contradiction_is_dropped(self):
+        self.assertIsNone(self.ok("btmsjournal.com is the real site and the journal has a long record."))
+        self.assertIsNone(self.ok("btmsjournal.com is a clone of the real journal, sadly.", "likely_clone"))
+        self.assertIsNone(self.ok("This is a reputable journal and you can go ahead.", "match"))
+
+    def test_markup_is_dropped(self):
+        self.assertIsNone(self.ok("<b>btmsjournal.com</b> is a clone of a real journal, take care."))
+
+    def test_model_never_sees_the_email_when_explaining(self):
+        self.assertNotIn("SECRET-FROM-EMAIL", FACTS)
+
+
+class Failure(unittest.TestCase):
+    def test_no_key_means_no_call(self):
+        with mock.patch.dict(os.environ, {}, clear=True), mock.patch.object(ai, "_chat") as chat:
+            self.assertIsNone(ai.read_title(EMAIL))
+            self.assertIsNone(ai.explain(RESULT))
+            chat.assert_not_called()
+
+    def test_provider_down_returns_none(self):
+        with mock.patch.dict(os.environ, {"AI_API_KEY": "x"}), \
+                mock.patch("urllib.request.urlopen", side_effect=TimeoutError):
+            self.assertIsNone(ai.explain(RESULT))
+
+
+if __name__ == "__main__":
+    unittest.main()

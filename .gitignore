@@ -7,3 +7,5 @@ __pycache__/
 .DS_Store
 backtest/cache/
 backtest/results.json
+.vercel
+.env*

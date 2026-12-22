@@ -47,6 +47,7 @@
   .verdict .label { font: 700 13px/1 inherit; letter-spacing: 1.2px; text-transform: uppercase; }
   .verdict .headline { font: 700 24px/1.25 Georgia, serif; margin: 8px 0 4px; overflow-wrap: anywhere; }
   .verdict .real { margin: 6px 0 0; overflow-wrap: anywhere; }
+  .said { border-top: 1px solid rgba(0,0,0,.13); margin-top: 12px; padding-top: 10px; } .said p { margin: 0 0 4px; font-size: 17px; }
   .v-clone { background: var(--bad-bg); border-color: #e3b3ad; } .v-clone .label { color: var(--bad); }
   .v-likely_clone { background: var(--warn-bg); border-color: #e6cf8d; } .v-likely_clone .label { color: var(--warn); }
   .v-match { background: var(--good-bg); border-color: #acd3b7; } .v-match .label { color: var(--good); }
@@ -86,7 +87,7 @@
     <h2 id="try">Check an email, a link or an ISSN</h2>
     <div class="hint">Try a sample. We wrote these emails; the sites, journals and registry answers are real:</div>
     <div class="chips" id="chips" role="group" aria-label="Sample cases"><span class="hint" id="chips-loading">Loading samples…</span></div>
-    <label for="text" class="hint">Or paste your own. Nothing you paste is stored.</label>
+    <label for="text" class="hint">Or paste your own. Kasauti does not store it. If the rules can't find the journal's name, the text goes to an AI model (run by Groq) to look for it.</label>
     <textarea id="text" maxlength="60000" placeholder="Dear Author, we are pleased to inform you that your manuscript has been accepted…" spellcheck="false"></textarea>
     <div class="row">
       <button class="go" id="go" type="button">Check it</button>
@@ -99,6 +100,7 @@
       <div class="label" id="v-label"></div>
       <div class="headline" id="v-headline"></div>
       <p class="real" id="v-real" hidden></p>
+      <div class="said" id="v-said" hidden><p id="v-said-text"></p><span class="hint">Worded by AI from the evidence below, then checked by code. The verdict comes from the rules.</span></div>
     </div>
     <div class="panel">
       <h2>What Kasauti found</h2>
@@ -114,7 +116,7 @@
 
   <section class="panel" aria-labelledby="how">
     <h2 id="how">How it decides</h2>
-    <p>Rules in code decide the verdict. Each line of evidence links to the source it came from.</p>
+    <p>Rules in code decide the verdict. AI does two smaller jobs: it finds the journal's name when an email is too messy for the rules, and it puts the evidence into plain words. Code throws away a name that isn't in your text, and any explanation that adds a site or number or contradicts the verdict.</p>
     <div class="scroll"><table>
       <tr><th>Verdict</th><th>When</th></tr>
       <tr><td><strong>Clone</strong></td><td>The site is on the <a href="https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/" rel="noopener">Retraction Watch Hijacked Journal Checker</a>.</td></tr>
@@ -157,6 +159,7 @@
     $("v-headline").textContent = r.headline;
     var real = $("v-real"); real.textContent = ""; real.hidden = !r.real_site || r.verdict === "match";
     if (!real.hidden) { real.appendChild(document.createTextNode((r.journal ? r.journal + " is registered at " : "Registered site: "))); real.appendChild(safeLink(r.real_site)); }
+    $("v-said").hidden = !r.explanation; $("v-said-text").textContent = r.explanation || "";
     var ev = $("evidence"); ev.textContent = "";
     r.rows.forEach(function (row) {
       var li = el("li"); li.appendChild(el("span", "dot s-" + row.status, MARK[row.status] || "·"));
@@ -169,6 +172,7 @@
     if (r.read.hosts.length) bits.push("site " + r.read.hosts.join(", "));
     if (r.read.issns.length) bits.push("ISSN " + r.read.issns.join(", "));
     if (r.read.titles && r.read.titles.length) bits.push("name \u201c" + r.read.titles[0] + "\u201d");
+    if (r.ai_title) bits.push("the name was found by AI and checked against your text");
     if (r.read.fees.length) bits.push("fee " + r.read.fees.join(", "));
     $("read").textContent = (bits.length ? "Read from your text: " + bits.join(" · ") + ". " : "Kasauti found no site, ISSN or journal name in that text. ") +
       (r.replayed ? "This is a sample email we wrote. The registry answers were saved on " + r.replayed + ", so it replays the same way every time." :
