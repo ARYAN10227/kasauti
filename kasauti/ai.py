@@ -118,8 +118,10 @@ def _judge(said, verdict, facts):
     if not isinstance(said, str):
         return None, "no text"
     said = _squash(said)
-    if not 20 <= len(said) <= 600 or re.search(r"[<>{}\[\]*#]|https?:", said):
+    if not 20 <= len(said) <= 600 or re.search(r"[<>{}\[\]*#]", said):
         return None, "length or markup"
+    if any(u.rstrip(".,;:)") not in facts for u in re.findall(r"https?://\S+", said)):
+        return None, "address not in evidence"
     linked, mail = domains.find_hosts(said)
     known = facts.lower()
     if any(h not in known for h in linked + mail):

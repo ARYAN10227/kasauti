@@ -139,6 +139,15 @@ class Verdict(unittest.TestCase):
 
 
 
+class FirstYear(unittest.TestCase):
+    def test_a_blank_1970_date_is_ignored(self):
+        from kasauti.sources import _first_year as f
+        self.assertEqual(f([1970, 2012, 2013]), 2012)
+        self.assertEqual(f([1970, 1971, 1972]), 1970)
+        self.assertEqual(f([1970]), 1970)
+        self.assertIsNone(f([]))
+
+
 class TitleMatch(unittest.TestCase):
     def test_accents_and_case_do_not_matter(self):
         from kasauti.sources import _norm_title as n

@@ -50,6 +50,10 @@ class Explanation(unittest.TestCase):
         self.assertIsNone(self.ok("We cannot say whether it is old, but btmsjournal.com is the real site.", "unconfirmed"))
         self.assertIsNone(self.ok("It is not proven, but btmsjournal.com is a known clone.", "likely_clone"))
 
+    def test_only_addresses_from_the_evidence_pass(self):
+        self.assertTrue(self.ok("btmsjournal.com is a clone. The real site is https://www.sciencedirect.com/journal/x."))
+        self.assertIsNone(self.ok("btmsjournal.com is a clone. The real site is https://www.sciencedirect.com/pay-here."))
+
     def test_markup_is_dropped(self):
         self.assertIsNone(self.ok("<b>btmsjournal.com</b> is a clone of a real journal, take care."))
 

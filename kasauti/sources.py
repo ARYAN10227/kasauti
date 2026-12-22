@@ -125,6 +125,14 @@ def doaj_by_issn(f, code):
     }
 
 
+def _first_year(years):
+    """Earliest year on record. A lone 1970 followed by a long gap is a blank date, not a year."""
+    years = sorted(set(years))
+    if len(years) > 1 and years[0] == 1970 and years[1] - 1970 > 5:
+        years = years[1:]
+    return years[0] if years else None
+
+
 def crossref_by_issn(f, code):
     status, j = f.get("https://api.crossref.org/journals/" + code)
     if status != 200 or not j:
@@ -135,7 +143,7 @@ def crossref_by_issn(f, code):
         "status": "found", "source": "Crossref",
         "link": "https://search.crossref.org/search/works?q=" + code,
         "title": m.get("title"), "publisher": m.get("publisher"),
-        "first_year": min(years) if years else None,
+        "first_year": _first_year(years),
     }
 
 
