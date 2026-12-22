@@ -201,12 +201,14 @@ def parse_rw_xlsx(raw):
             updated = m.group(1)
         if not re.fullmatch(r"\d+(\.0)?", cells.get("A", "")):
             continue
+        # Some cells hold two addresses or a note such as "ceased publication".
+        urls = re.findall(r"https?://[^\s,;]+", cells.get("G", ""))
         hosts = [domains.registered(domains.host_of(u)) for u in re.split(r"[\s,;]+", cells.get("C", "")) if "." in u]
         entries.append({
             "clone_title": cells.get("B", ""), "clone_hosts": [h for h in hosts if h],
             "clone_issns": issn.find_all(cells.get("D", "")),
             "original_title": cells.get("E", ""), "original_issns": issn.find_all(cells.get("F", "")),
-            "original_url": cells.get("G", "") if cells.get("G", "").lower().startswith("http") else "",
+            "original_url": urls[0] if urls else "", "original_urls": urls,
         })
     return {"updated": updated, "entries": entries}
 

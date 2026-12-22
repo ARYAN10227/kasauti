@@ -17,6 +17,16 @@ _TWO_PART = {
     "ac.rs", "edu.rs", "co.il", "ac.il", "com.es", "com.pt", "com.ro", "com.gr",
 }
 
+# Labels that countries put before their own code: edu.ec, gov.br, go.jp. Anyone in that
+# sector can hold a name under them, so they are shared endings and never one site.
+_SECTOR = {"ac", "co", "com", "edu", "gov", "gob", "gouv", "go", "org", "net", "or", "ne", "nic", "res", "mil"}
+
+# Free hosting: every customer gets a name under the same domain.
+SHARED = {
+    "blogspot.com", "wordpress.com", "weebly.com", "wixsite.com", "webnode.com", "github.io", "netlify.app",
+    "vercel.app", "web.app", "pages.dev", "altervista.org", "000webhostapp.com", "business.site",
+}
+
 # Publishers that serve one journal from more than one of their own domains.
 _FAMILIES = [
     {"elsevier.com", "sciencedirect.com", "cell.com", "thelancet.com"},
@@ -32,7 +42,7 @@ _FAMILIES = [
 # Hosts that appear in journal emails but are never the journal's own site.
 NEUTRAL = {
     "gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "rediffmail.com", "google.com",
-    "doi.org", "orcid.org", "scopus.com", "clarivate.com", "webofscience.com", "whatsapp.com",
+    "doi.org", "chndoi.org", "orcid.org", "scopus.com", "clarivate.com", "webofscience.com", "whatsapp.com",
     "wa.me", "facebook.com", "twitter.com", "x.com", "linkedin.com", "youtube.com",
     "youtu.be", "paypal.com", "razorpay.com", "paytm.com", "instamojo.com", "ugc.ac.in",
     "ugc.gov.in", "crossref.org", "issn.org", "doaj.org", "bit.ly", "t.me", "telegram.org",
@@ -70,15 +80,25 @@ def registered(host):
     parts = host.split(".")
     if len(parts) <= 2:
         return host
-    if ".".join(parts[-2:]) in _TWO_PART:
+    if _shared_ending(".".join(parts[-2:])):
         return ".".join(parts[-3:])
     return ".".join(parts[-2:])
+
+
+def _shared_ending(pair):
+    sector, _, country = pair.partition(".")
+    return pair in _TWO_PART or pair in SHARED or (sector in _SECTOR and len(country) == 2)
+
+
+def on_shared_host(host):
+    """True for a free-hosting address, where the domain's age says nothing about the site."""
+    return ".".join((host or "").split(".")[-2:]) in SHARED
 
 
 def same_site(a, b):
     """True when two hosts belong to the same registered domain or publisher family."""
     ra, rb = registered(a), registered(b)
-    if not ra or not rb:
+    if not ra or not rb or _shared_ending(ra) or _shared_ending(rb):
         return False
     if ra == rb:
         return True

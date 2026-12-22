@@ -3,7 +3,8 @@
 Verdicts:
   clone        the site is on the Retraction Watch list of hijacked journals
   likely_clone the site is not the journal's registered site, and one more sign agrees
-  match        the site is the journal's registered site
+  match        the site is the address on record: the registries hold it, or Retraction Watch
+               names it as the real site of a journal that has been cloned
   unconfirmed  not enough on record to say either way
 """
 from . import domains
@@ -66,8 +67,31 @@ def rule_homepage(site, journal):
             return _row("homepage", "good", "Same site as the registered journal",
                         f"{site} matches the home page {p['source']} holds: {p['url']}", p.get("link"))
     p = pages[0]
-    return _row("homepage", "bad", "Not the journal's registered site",
+    return _row("homepage", "bad", "Not the address the registry holds",
                 f"You were sent to {site}. {p['source']} lists this journal at {p['url']}", p.get("link"))
+
+
+def _same_journal(entry, journal, code):
+    codes = set((journal or {}).get("issns") or []) | ({code} if code else set())
+    return bool(codes & set(entry["original_issns"]))
+
+
+def real_urls(journal, code, rw):
+    """Addresses Retraction Watch gives for the real journal. The journal must match by ISSN."""
+    out = []
+    for e in rw.get("entries") or []:
+        if _same_journal(e, journal, code):
+            out += e.get("original_urls") or ([e["original_url"]] if e["original_url"] else [])
+    return [u for u in dict.fromkeys(out) if domains.registered(domains.host_of(u)) not in domains.NEUTRAL]
+
+
+def rule_named_real(site, urls, rw):
+    """Retraction Watch names this site as the real one for this very journal."""
+    hit = next((u for u in urls if site and domains.same_site(site, domains.host_of(u))), None)
+    if not hit:
+        return None
+    return _row("named_real", "good", "Retraction Watch names this as the real site",
+                f"This journal has been cloned. The checker gives {hit} as the address of the real one.", rw.get("page")) | {"url": hit}
 
 
 def rule_domain_age(site, whois, journal, matched=False):
@@ -131,10 +155,16 @@ def rule_pressure(fields):
 def decide(fields, facts):
     """facts: {'site', 'issn', 'issn_valid', 'journal', 'whois', 'rw'} -> verdict dict."""
     site, journal, rw = facts.get("site"), facts.get("journal"), facts.get("rw") or {"available": False, "entries": []}
+    code = facts.get("issn") if facts.get("issn_valid") else None
+    urls = real_urls(journal, code, rw) if rw.get("available") else []
+    named = rule_named_real(site, urls, rw)
     home = rule_homepage(site, journal)
-    matched = bool(home and home["status"] == "good")
+    if named and home and home["status"] == "bad":  # journals move, and registries lag behind
+        home = dict(home, status="note", title="The registries hold a different address")
+    matched = bool(named or (home and home["status"] == "good"))
     rows = [r for r in [
         rule_listed(site, rw),
+        named,
         home,
         rule_domain_age(site, facts.get("whois"), journal, matched),
         rule_cloned_before(site, journal, rw, matched),
@@ -155,11 +185,15 @@ def decide(fields, facts):
         real = by["listed"]["entry"]["original_url"]
     elif journal and journal.get("homepages"):
         real = journal["homepages"][0]["url"]
+    elif urls:
+        real = urls[0]
 
     if listed:
         verdict, headline = "clone", f"{site} is a clone of a real journal."
-    elif mismatch and backed:
+    elif mismatch and backed and not named:
         verdict, headline = "likely_clone", f"{site} is probably not the real journal."
+    elif named and not match:
+        verdict, headline = "match", f"{site} is the real site, according to Retraction Watch."
     elif match:
         verdict, headline = "match", f"{site} is the journal's registered site."
     elif not site:

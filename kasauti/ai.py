@@ -41,7 +41,7 @@ _EXPLAIN = ("You explain a finished check to a worried PhD scholar in India who 
 _MEANING = {
     "clone": "This site is a known clone of a real journal.",
     "likely_clone": "This site is probably not the real journal. It is not proven.",
-    "match": "This site is the journal's registered site. This says nothing about the journal's quality.",
+    "match": "This site is the address on record for the journal. This says nothing about the journal's quality.",
     "unconfirmed": "There is not enough on record to say whether this site is real or a clone.",
 }
 

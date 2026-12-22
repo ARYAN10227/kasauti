@@ -1,72 +1,57 @@
 {
  "id": "3-unsure",
  "label": "Can't tell",
- "hint": "a real journal the registries can't confirm",
- "text": "Subject: Your submission to Diagnosis\n\nDear Dr. Menon,\n\nThank you for submitting your manuscript to Diagnosis (ISSN 2194-802X). It has been sent out for peer review. You can follow its status here:\nhttps://www.degruyter.com/journal/key/dx/html\n\nRegards,\nEditorial Office",
+ "hint": "a real journal whose registry entry shows another address",
+ "text": "Subject: Your submission to Journal of Postgraduate Medicine\n\nDear Dr. Menon,\n\nThank you for submitting your manuscript to Journal of Postgraduate Medicine (ISSN 0022-3859). It has been sent out for peer review. You can read about the journal here:\nhttps://www.ovid.com/jnls/postmed\n\nRegards,\nEditorial Office",
  "recorded": "2026-12-22",
  "rw": {
   "available": true,
   "updated": "November 9, 2026",
-  "entries": [
-   {
-    "clone_title": "Diagnosis",
-    "clone_hosts": [
-     "diagnosisj.com"
-    ],
-    "clone_issns": [
-     "2194-8011",
-     "2194-802X"
-    ],
-    "original_title": "Diagnosis",
-    "original_issns": [
-     "2194-802X"
-    ],
-    "original_url": "https://www.degruyter.com/journal/key/dx/html"
-   }
-  ],
+  "entries": [],
   "total": 486
  },
  "recording": {
-  "https://doaj.org/api/search/journals/issn:2194-802X": [
+  "https://doaj.org/api/search/journals/issn:0022-3859": [
    200,
    {
     "total": 0,
     "page": 1,
     "pageSize": 10,
-    "timestamp": "2026-12-22T15:12:05.173155Z",
-    "query": "issn:2194-802X",
+    "timestamp": "2026-12-22T15:54:40.754538Z",
+    "query": "issn:0022-3859",
     "results": [],
-    "last": "https://doaj.org/api/v4/search/journals/issn:2194-802X?page=1&pageSize=10"
+    "last": "https://doaj.org/api/v4/search/journals/issn:0022-3859?page=1&pageSize=10"
    }
   ],
-  "https://api.openalex.org/sources/issn:2194-802X": [
+  "https://api.openalex.org/sources/issn:0022-3859": [
    200,
    {
-    "id": "https://openalex.org/S4210173877",
-    "issn_l": "2194-802X",
+    "id": "https://openalex.org/S80339509",
+    "issn_l": "0022-3859",
     "issn": [
-     "2194-802X",
-     "2194-8011"
+     "0022-3859",
+     "0972-2823"
     ],
-    "display_name": "Diagnosis",
-    "host_organization": "https://openalex.org/P4310313990",
-    "host_organization_name": "De Gruyter",
+    "display_name": "Journal of Postgraduate Medicine",
+    "host_organization": "https://openalex.org/P4310320448",
+    "host_organization_name": "Medknow",
     "host_organization_lineage": [
-     "https://openalex.org/P4310313990"
+     "https://openalex.org/P4310320448",
+     "https://openalex.org/P4310318547"
     ],
-    "works_count": 998,
-    "oa_works_count": 441,
-    "cited_by_count": 12377,
+    "works_count": 1760,
+    "oa_works_count": 1695,
+    "cited_by_count": 25526,
     "summary_stats": {
-     "2yr_mean_citedness": 2.23,
-     "h_index": 52,
-     "i10_index": 276
+     "2yr_mean_citedness": 1.49,
+     "h_index": 72,
+     "i10_index": 596
     },
-    "is_oa": false,
+    "is_oa": true,
     "is_in_doaj": false,
     "is_in_doaj_since_year": null,
-    "is_high_oa_rate": false,
-    "is_high_oa_rate_since_year": null,
+    "is_high_oa_rate": true,
+    "is_high_oa_rate_since_year": 2003,
     "is_in_scielo": false,
     "is_ojs": false,
     "is_preprint_repository": false,
@@ -74,122 +59,47 @@
     "is_suspected_hijacked": false,
     "listed_in": [
      "cwts-core",
-     "dongbi-d",
+     "dongbi-c",
+     "doyens",
+     "jufo-1",
+     "ki-jl-1",
      "medline",
      "norway-1",
-     "poland-20",
-     "russia-white-list-1"
+     "poland-40",
+     "russia-white-list-2"
     ],
-    "oa_flip_year": null,
-    "first_publication_year": 2004,
+    "oa_flip_year": 2002,
+    "first_publication_year": 1955,
     "last_publication_year": 2026,
     "ids": {
-     "openalex": "https://openalex.org/S4210173877",
-     "issn_l": "2194-802X",
+     "openalex": "https://openalex.org/S80339509",
+     "issn_l": "0022-3859",
      "issn": [
-      "2194-802X",
-      "2194-8011"
+      "0022-3859",
+      "0972-2823"
      ],
-     "mag": "4210173877",
-     "wikidata": null,
+     "mag": "80339509",
+     "wikidata": "https://www.wikidata.org/entity/Q6295798",
      "nlm": [
-      "101654734"
+      "2985196R"
      ]
     },
-    "homepage_url": null,
-    "apc_prices": [
-     {
-      "price": 2400,
-      "currency": "EUR"
-     }
-    ],
-    "apc_usd": 2712,
-    "apc_usd_by_year": [
-     {
-      "year": 2025,
-      "price": 2712
-     },
-     {
-      "year": 2024,
-      "price": 2490
-     },
-     {
-      "year": 2023,
-      "price": 2163
-     },
-     {
-      "year": 2022,
-      "price": 2107
-     },
-     {
-      "year": 2021,
-      "price": 2367
-     }
-    ],
-    "country_code": "DE",
+    "homepage_url": "http://www.jpgmonline.com/",
+    "apc_prices": [],
+    "apc_usd": null,
+    "apc_usd_by_year": null,
+    "country_code": "IN",
     "societies": [],
     "alternate_titles": [
-     "Official journal of the Society to Improve Diagnosis in Medicine",
-     "Diagnosis (Berl)"
+     "J Postgrad Med"
     ],
-    "abbreviated_title": "Diagnosis (Berl)",
+    "abbreviated_title": "J Postgrad Med",
     "type": "journal",
     "topics": [
      {
-      "id": "https://openalex.org/T12574",
-      "display_name": "Clinical Reasoning and Diagnostic Skills",
-      "count": 536,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2714",
-       "display_name": "Family Practice"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/27",
-       "display_name": "Medicine"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T10508",
-      "display_name": "Patient Safety and Medication Errors",
-      "count": 194,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2739",
-       "display_name": "Public Health, Environmental and Occupational Health"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/27",
-       "display_name": "Medicine"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11314",
-      "display_name": "Clinical Laboratory Practices and Quality Control",
-      "count": 144,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3607",
-       "display_name": "Medical Laboratory Technology"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
       "id": "https://openalex.org/T10254",
       "display_name": "Innovations in Medical Education",
-      "count": 124,
+      "count": 70,
       "subfield": {
        "id": "https://openalex.org/subfields/3304",
        "display_name": "Education"
@@ -204,94 +114,26 @@
       }
      },
      {
-      "id": "https://openalex.org/T11636",
-      "display_name": "Artificial Intelligence in Healthcare and Education",
-      "count": 100,
+      "id": "https://openalex.org/T11943",
+      "display_name": "Pharmacovigilance and Adverse Drug Reactions",
+      "count": 47,
       "subfield": {
-       "id": "https://openalex.org/subfields/2718",
-       "display_name": "Health Informatics"
+       "id": "https://openalex.org/subfields/3005",
+       "display_name": "Toxicology"
       },
       "field": {
-       "id": "https://openalex.org/fields/27",
-       "display_name": "Medicine"
+       "id": "https://openalex.org/fields/30",
+       "display_name": "Pharmacology, Toxicology and Pharmaceutics"
       },
       "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
       }
      },
      {
-      "id": "https://openalex.org/T13555",
-      "display_name": "Healthcare cost, quality, practices",
-      "count": 56,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3600",
-       "display_name": "General Health Professions"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11894",
-      "display_name": "Radiology practices and education",
-      "count": 53,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2741",
-       "display_name": "Radiology, Nuclear Medicine and Imaging"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/27",
-       "display_name": "Medicine"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T10350",
-      "display_name": "Electronic Health Records Systems",
-      "count": 49,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3605",
-       "display_name": "Health Information Management"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11744",
-      "display_name": "Health Sciences Research and Education",
-      "count": 42,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3600",
-       "display_name": "General Health Professions"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T10041",
-      "display_name": "COVID-19 Clinical Research Studies",
-      "count": 40,
+      "id": "https://openalex.org/T11381",
+      "display_name": "Infectious Diseases and Tuberculosis",
+      "count": 45,
       "subfield": {
        "id": "https://openalex.org/subfields/2725",
        "display_name": "Infectious Diseases"
@@ -306,16 +148,16 @@
       }
      },
      {
-      "id": "https://openalex.org/T10827",
-      "display_name": "Patient-Provider Communication in Healthcare",
-      "count": 39,
+      "id": "https://openalex.org/T10038",
+      "display_name": "Tuberculosis Research and Epidemiology",
+      "count": 44,
       "subfield": {
-       "id": "https://openalex.org/subfields/3600",
-       "display_name": "General Health Professions"
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
       },
       "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
       },
       "domain": {
        "id": "https://openalex.org/domains/4",
@@ -323,9 +165,94 @@
       }
      },
      {
-      "id": "https://openalex.org/T11095",
-      "display_name": "Emergency and Acute Care Studies",
-      "count": 32,
+      "id": "https://openalex.org/T13533",
+      "display_name": "Medical Case Reports and Studies",
+      "count": 40,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2724",
+       "display_name": "Internal Medicine"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12648",
+      "display_name": "Academic Writing and Publishing",
+      "count": 37,
+      "subfield": {
+       "id": "https://openalex.org/subfields/3309",
+       "display_name": "Library and Information Sciences"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/33",
+       "display_name": "Social Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/2",
+       "display_name": "Social Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10697",
+      "display_name": "Vasculitis and related conditions",
+      "count": 36,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2745",
+       "display_name": "Rheumatology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11117",
+      "display_name": "Drug-Induced Adverse Reactions",
+      "count": 36,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2736",
+       "display_name": "Pharmacology (medical)"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12578",
+      "display_name": "Diagnosis and treatment of tuberculosis",
+      "count": 36,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11635",
+      "display_name": "Poisoning and overdose treatments",
+      "count": 35,
       "subfield": {
        "id": "https://openalex.org/subfields/2711",
        "display_name": "Emergency Medicine"
@@ -340,46 +267,12 @@
       }
      },
      {
-      "id": "https://openalex.org/T12174",
-      "display_name": "Hospital Admissions and Outcomes",
-      "count": 31,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2911",
-       "display_name": "Leadership and Management"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/29",
-       "display_name": "Nursing"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11396",
-      "display_name": "Artificial Intelligence in Healthcare",
-      "count": 29,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3605",
-       "display_name": "Health Information Management"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11754",
-      "display_name": "SARS-CoV-2 detection and testing",
+      "id": "https://openalex.org/T12992",
+      "display_name": "Metastasis and carcinoma case studies",
       "count": 28,
       "subfield": {
-       "id": "https://openalex.org/subfields/2725",
-       "display_name": "Infectious Diseases"
+       "id": "https://openalex.org/subfields/2740",
+       "display_name": "Pulmonary and Respiratory Medicine"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -391,9 +284,94 @@
       }
      },
      {
-      "id": "https://openalex.org/T10118",
-      "display_name": "SARS-CoV-2 and COVID-19 Research",
-      "count": 27,
+      "id": "https://openalex.org/T10308",
+      "display_name": "Systemic Lupus Erythematosus Research",
+      "count": 26,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2745",
+       "display_name": "Rheumatology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13966",
+      "display_name": "Neurological and metabolic disorders",
+      "count": 26,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2728",
+       "display_name": "Clinical Neurology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11728",
+      "display_name": "Thyroid and Parathyroid Surgery",
+      "count": 24,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2746",
+       "display_name": "Surgery"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13516",
+      "display_name": "Publishing and Scholarly Communication",
+      "count": 24,
+      "subfield": {
+       "id": "https://openalex.org/subfields/3309",
+       "display_name": "Library and Information Sciences"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/33",
+       "display_name": "Social Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/2",
+       "display_name": "Social Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T14374",
+      "display_name": "Statistical Methods in Epidemiology",
+      "count": 24,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2613",
+       "display_name": "Statistics and Probability"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/26",
+       "display_name": "Mathematics"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/3",
+       "display_name": "Physical Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10150",
+      "display_name": "Antifungal resistance and susceptibility",
+      "count": 23,
       "subfield": {
        "id": "https://openalex.org/subfields/2725",
        "display_name": "Infectious Diseases"
@@ -408,12 +386,12 @@
       }
      },
      {
-      "id": "https://openalex.org/T10292",
-      "display_name": "Acute Myocardial Infarction Research",
-      "count": 25,
+      "id": "https://openalex.org/T10832",
+      "display_name": "Pituitary Gland Disorders and Treatments",
+      "count": 23,
       "subfield": {
-       "id": "https://openalex.org/subfields/2705",
-       "display_name": "Cardiology and Cardiovascular Medicine"
+       "id": "https://openalex.org/subfields/2712",
+       "display_name": "Endocrinology, Diabetes and Metabolism"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -425,12 +403,12 @@
       }
      },
      {
-      "id": "https://openalex.org/T12167",
-      "display_name": "Bacterial Identification and Susceptibility Testing",
-      "count": 25,
+      "id": "https://openalex.org/T10975",
+      "display_name": "Bone Tumor Diagnosis and Treatments",
+      "count": 23,
       "subfield": {
-       "id": "https://openalex.org/subfields/2726",
-       "display_name": "Microbiology (medical)"
+       "id": "https://openalex.org/subfields/2732",
+       "display_name": "Orthopedics and Sports Medicine"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -442,29 +420,29 @@
       }
      },
      {
-      "id": "https://openalex.org/T10315",
-      "display_name": "Decision-Making and Behavioral Economics",
+      "id": "https://openalex.org/T11037",
+      "display_name": "Fungal Infections and Studies",
+      "count": 23,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2725",
+       "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T10027",
+      "display_name": "Diabetes, Cardiovascular Risks, and Lipoproteins",
       "count": 22,
       "subfield": {
-       "id": "https://openalex.org/subfields/1800",
-       "display_name": "General Decision Sciences"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/18",
-       "display_name": "Decision Sciences"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/2",
-       "display_name": "Social Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T10218",
-      "display_name": "Sepsis Diagnosis and Treatment",
-      "count": 21,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2706",
-       "display_name": "Critical Care and Intensive Care Medicine"
+       "id": "https://openalex.org/subfields/2712",
+       "display_name": "Endocrinology, Diabetes and Metabolism"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -476,12 +454,12 @@
       }
      },
      {
-      "id": "https://openalex.org/T11999",
-      "display_name": "Empathy and Medical Education",
-      "count": 21,
+      "id": "https://openalex.org/T11625",
+      "display_name": "Abdominal vascular conditions and treatments",
+      "count": 22,
       "subfield": {
-       "id": "https://openalex.org/subfields/2738",
-       "display_name": "Psychiatry and Mental health"
+       "id": "https://openalex.org/subfields/2746",
+       "display_name": "Surgery"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -493,33 +471,16 @@
       }
      },
      {
-      "id": "https://openalex.org/T14511",
-      "display_name": "Medicine, History, and Philosophy",
-      "count": 21,
+      "id": "https://openalex.org/T11735",
+      "display_name": "Peripheral Neuropathies and Disorders",
+      "count": 22,
       "subfield": {
-       "id": "https://openalex.org/subfields/1207",
-       "display_name": "History and Philosophy of Science"
+       "id": "https://openalex.org/subfields/2728",
+       "display_name": "Clinical Neurology"
       },
       "field": {
-       "id": "https://openalex.org/fields/12",
-       "display_name": "Arts and Humanities"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/2",
-       "display_name": "Social Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T14400",
-      "display_name": "Medical Coding and Health Information",
-      "count": 19,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3605",
-       "display_name": "Health Information Management"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
       },
       "domain": {
        "id": "https://openalex.org/domains/4",
@@ -527,29 +488,29 @@
       }
      },
      {
-      "id": "https://openalex.org/T12844",
-      "display_name": "Psychology and Mental Health",
-      "count": 15,
+      "id": "https://openalex.org/T12168",
+      "display_name": "Health and Medical Research Impacts",
+      "count": 22,
       "subfield": {
-       "id": "https://openalex.org/subfields/3203",
-       "display_name": "Clinical Psychology"
+       "id": "https://openalex.org/subfields/2739",
+       "display_name": "Public Health, Environmental and Occupational Health"
       },
       "field": {
-       "id": "https://openalex.org/fields/32",
-       "display_name": "Psychology"
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
       },
       "domain": {
-       "id": "https://openalex.org/domains/2",
-       "display_name": "Social Sciences"
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
       }
      },
      {
-      "id": "https://openalex.org/T10372",
-      "display_name": "Cardiac Imaging and Diagnostics",
-      "count": 14,
+      "id": "https://openalex.org/T12342",
+      "display_name": "Vascular anomalies and interventions",
+      "count": 22,
       "subfield": {
-       "id": "https://openalex.org/subfields/2741",
-       "display_name": "Radiology, Nuclear Medicine and Imaging"
+       "id": "https://openalex.org/subfields/2746",
+       "display_name": "Surgery"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -563,12 +524,29 @@
     ],
     "topic_share": [
      {
-      "id": "https://openalex.org/T12574",
-      "display_name": "Clinical Reasoning and Diagnostic Skills",
-      "value": 0.0028365,
+      "id": "https://openalex.org/T13639",
+      "display_name": "Paraquat toxicity studies and treatments",
+      "value": 0.00038,
       "subfield": {
-       "id": "https://openalex.org/subfields/2714",
-       "display_name": "Family Practice"
+       "id": "https://openalex.org/subfields/3005",
+       "display_name": "Toxicology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/30",
+       "display_name": "Pharmacology, Toxicology and Pharmaceutics"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T14057",
+      "display_name": "Hypertrophic osteoarthropathy and related conditions",
+      "value": 0.0003693,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2745",
+       "display_name": "Rheumatology"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -580,12 +558,12 @@
       }
      },
      {
-      "id": "https://openalex.org/T10508",
-      "display_name": "Patient Safety and Medication Errors",
-      "value": 0.000566,
+      "id": "https://openalex.org/T12845",
+      "display_name": "Methemoglobinemia and Tumor Lysis Syndrome",
+      "value": 0.0002365,
       "subfield": {
-       "id": "https://openalex.org/subfields/2739",
-       "display_name": "Public Health, Environmental and Occupational Health"
+       "id": "https://openalex.org/subfields/2720",
+       "display_name": "Hematology"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -597,16 +575,16 @@
       }
      },
      {
-      "id": "https://openalex.org/T13555",
-      "display_name": "Healthcare cost, quality, practices",
-      "value": 0.0004949,
+      "id": "https://openalex.org/T13966",
+      "display_name": "Neurological and metabolic disorders",
+      "value": 0.0002325,
       "subfield": {
-       "id": "https://openalex.org/subfields/3600",
-       "display_name": "General Health Professions"
+       "id": "https://openalex.org/subfields/2728",
+       "display_name": "Clinical Neurology"
       },
       "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
       },
       "domain": {
        "id": "https://openalex.org/domains/4",
@@ -614,26 +592,26 @@
       }
      },
      {
-      "id": "https://openalex.org/T14173",
-      "display_name": "Education, Healthcare and Sociology Research",
-      "value": 0.0003862,
+      "id": "https://openalex.org/T14344",
+      "display_name": "Pathogenesis and Treatment of Hiccups",
+      "value": 0.0002134,
       "subfield": {
-       "id": "https://openalex.org/subfields/3312",
-       "display_name": "Sociology and Political Science"
+       "id": "https://openalex.org/subfields/2737",
+       "display_name": "Physiology (medical)"
       },
       "field": {
-       "id": "https://openalex.org/fields/33",
-       "display_name": "Social Sciences"
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
       },
       "domain": {
-       "id": "https://openalex.org/domains/2",
-       "display_name": "Social Sciences"
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
       }
      },
      {
-      "id": "https://openalex.org/T11754",
-      "display_name": "SARS-CoV-2 detection and testing",
-      "value": 0.0003268,
+      "id": "https://openalex.org/T12578",
+      "display_name": "Diagnosis and treatment of tuberculosis",
+      "value": 0.0002123,
       "subfield": {
        "id": "https://openalex.org/subfields/2725",
        "display_name": "Infectious Diseases"
@@ -648,29 +626,12 @@
       }
      },
      {
-      "id": "https://openalex.org/T11314",
-      "display_name": "Clinical Laboratory Practices and Quality Control",
-      "value": 0.0002931,
+      "id": "https://openalex.org/T12800",
+      "display_name": "Musculoskeletal synovial abnormalities and treatments",
+      "value": 0.0001849,
       "subfield": {
-       "id": "https://openalex.org/subfields/3607",
-       "display_name": "Medical Laboratory Technology"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11636",
-      "display_name": "Artificial Intelligence in Healthcare and Education",
-      "value": 0.0002842,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2718",
-       "display_name": "Health Informatics"
+       "id": "https://openalex.org/subfields/2745",
+       "display_name": "Rheumatology"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -682,29 +643,12 @@
       }
      },
      {
-      "id": "https://openalex.org/T12174",
-      "display_name": "Hospital Admissions and Outcomes",
-      "value": 0.0002729,
+      "id": "https://openalex.org/T11909",
+      "display_name": "Histiocytic Disorders and Treatments",
+      "value": 0.000176,
       "subfield": {
-       "id": "https://openalex.org/subfields/2911",
-       "display_name": "Leadership and Management"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/29",
-       "display_name": "Nursing"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11894",
-      "display_name": "Radiology practices and education",
-      "value": 0.0002092,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2741",
-       "display_name": "Radiology, Nuclear Medicine and Imaging"
+       "id": "https://openalex.org/subfields/2720",
+       "display_name": "Hematology"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -716,46 +660,12 @@
       }
      },
      {
-      "id": "https://openalex.org/T11744",
-      "display_name": "Health Sciences Research and Education",
-      "value": 0.0001771,
+      "id": "https://openalex.org/T12818",
+      "display_name": "Pneumothorax, Barotrauma, Emphysema",
+      "value": 0.0001736,
       "subfield": {
-       "id": "https://openalex.org/subfields/3600",
-       "display_name": "General Health Professions"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T14514",
-      "display_name": "Medical Research and Practices",
-      "value": 0.0001734,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3608",
-       "display_name": "Medical Terminology"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11999",
-      "display_name": "Empathy and Medical Education",
-      "value": 0.0001602,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2738",
-       "display_name": "Psychiatry and Mental health"
+       "id": "https://openalex.org/subfields/2740",
+       "display_name": "Pulmonary and Respiratory Medicine"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -767,16 +677,16 @@
       }
      },
      {
-      "id": "https://openalex.org/T10350",
-      "display_name": "Electronic Health Records Systems",
-      "value": 0.0001326,
+      "id": "https://openalex.org/T12876",
+      "display_name": "Potassium and Related Disorders",
+      "value": 0.0001708,
       "subfield": {
-       "id": "https://openalex.org/subfields/3605",
-       "display_name": "Health Information Management"
+       "id": "https://openalex.org/subfields/2727",
+       "display_name": "Nephrology"
       },
       "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
       },
       "domain": {
        "id": "https://openalex.org/domains/4",
@@ -784,9 +694,145 @@
       }
      },
      {
-      "id": "https://openalex.org/T11095",
-      "display_name": "Emergency and Acute Care Studies",
-      "value": 0.0001201,
+      "id": "https://openalex.org/T12631",
+      "display_name": "Head and Neck Anomalies",
+      "value": 0.0001663,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2746",
+       "display_name": "Surgery"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11910",
+      "display_name": "Foreign Body Medical Cases",
+      "value": 0.0001628,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2733",
+       "display_name": "Otorhinolaryngology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12600",
+      "display_name": "Eosinophilic Disorders and Syndromes",
+      "value": 0.0001621,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2745",
+       "display_name": "Rheumatology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13822",
+      "display_name": "Indigenous Health and Education",
+      "value": 0.0001581,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2739",
+       "display_name": "Public Health, Environmental and Occupational Health"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11576",
+      "display_name": "IgG4-Related and Inflammatory Diseases",
+      "value": 0.0001513,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2745",
+       "display_name": "Rheumatology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13767",
+      "display_name": "Leech Biology and Applications",
+      "value": 0.0001481,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1103",
+       "display_name": "Animal Science and Zoology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/11",
+       "display_name": "Agricultural and Biological Sciences"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T13533",
+      "display_name": "Medical Case Reports and Studies",
+      "value": 0.000144,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2724",
+       "display_name": "Internal Medicine"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T14374",
+      "display_name": "Statistical Methods in Epidemiology",
+      "value": 0.0001412,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2613",
+       "display_name": "Statistics and Probability"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/26",
+       "display_name": "Mathematics"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/3",
+       "display_name": "Physical Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11635",
+      "display_name": "Poisoning and overdose treatments",
+      "value": 0.0001397,
       "subfield": {
        "id": "https://openalex.org/subfields/2711",
        "display_name": "Emergency Medicine"
@@ -801,26 +847,9 @@
       }
      },
      {
-      "id": "https://openalex.org/T10254",
-      "display_name": "Innovations in Medical Education",
-      "value": 0.0001194,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3304",
-       "display_name": "Education"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/33",
-       "display_name": "Social Sciences"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/2",
-       "display_name": "Social Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T10041",
-      "display_name": "COVID-19 Clinical Research Studies",
-      "value": 0.000114,
+      "id": "https://openalex.org/T12223",
+      "display_name": "Leptospirosis research and findings",
+      "value": 0.0001382,
       "subfield": {
        "id": "https://openalex.org/subfields/2725",
        "display_name": "Infectious Diseases"
@@ -835,46 +864,12 @@
       }
      },
      {
-      "id": "https://openalex.org/T10827",
-      "display_name": "Patient-Provider Communication in Healthcare",
-      "value": 0.000107,
+      "id": "https://openalex.org/T12433",
+      "display_name": "Skin Diseases and Diabetes",
+      "value": 0.0001359,
       "subfield": {
-       "id": "https://openalex.org/subfields/3600",
-       "display_name": "General Health Professions"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T14400",
-      "display_name": "Medical Coding and Health Information",
-      "value": 9.64e-05,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3605",
-       "display_name": "Health Information Management"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T12918",
-      "display_name": "Healthcare Systems and Technology",
-      "value": 8.86e-05,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2739",
-       "display_name": "Public Health, Environmental and Occupational Health"
+       "id": "https://openalex.org/subfields/2708",
+       "display_name": "Dermatology"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -886,97 +881,63 @@
       }
      },
      {
-      "id": "https://openalex.org/T13946",
-      "display_name": "Musculoskeletal Disorders and Rehabilitation",
-      "value": 8.75e-05,
-      "subfield": {
-       "id": "https://openalex.org/subfields/2742",
-       "display_name": "Rehabilitation"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/27",
-       "display_name": "Medicine"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T14511",
-      "display_name": "Medicine, History, and Philosophy",
-      "value": 8.63e-05,
-      "subfield": {
-       "id": "https://openalex.org/subfields/1207",
-       "display_name": "History and Philosophy of Science"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/12",
-       "display_name": "Arts and Humanities"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/2",
-       "display_name": "Social Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11238",
-      "display_name": "Simulation-Based Education in Healthcare",
-      "value": 8.17e-05,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3304",
-       "display_name": "Education"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/33",
-       "display_name": "Social Sciences"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/2",
-       "display_name": "Social Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T11396",
-      "display_name": "Artificial Intelligence in Healthcare",
-      "value": 7.92e-05,
-      "subfield": {
-       "id": "https://openalex.org/subfields/3605",
-       "display_name": "Health Information Management"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/36",
-       "display_name": "Health Professions"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/4",
-       "display_name": "Health Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T12805",
-      "display_name": "Cognitive Science and Mapping",
-      "value": 7.88e-05,
-      "subfield": {
-       "id": "https://openalex.org/subfields/1702",
-       "display_name": "Artificial Intelligence"
-      },
-      "field": {
-       "id": "https://openalex.org/fields/17",
-       "display_name": "Computer Science"
-      },
-      "domain": {
-       "id": "https://openalex.org/domains/3",
-       "display_name": "Physical Sciences"
-      }
-     },
-     {
-      "id": "https://openalex.org/T10118",
-      "display_name": "SARS-CoV-2 and COVID-19 Research",
-      "value": 7.74e-05,
+      "id": "https://openalex.org/T13201",
+      "display_name": "Infectious Encephalopathies and Encephalitis",
+      "value": 0.0001358,
       "subfield": {
        "id": "https://openalex.org/subfields/2725",
        "display_name": "Infectious Diseases"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T11929",
+      "display_name": "Cerebral Venous Sinus Thrombosis",
+      "value": 0.0001343,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2728",
+       "display_name": "Clinical Neurology"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/27",
+       "display_name": "Medicine"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/4",
+       "display_name": "Health Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12924",
+      "display_name": "Dermatological and Skeletal Disorders",
+      "value": 0.0001327,
+      "subfield": {
+       "id": "https://openalex.org/subfields/1311",
+       "display_name": "Genetics"
+      },
+      "field": {
+       "id": "https://openalex.org/fields/13",
+       "display_name": "Biochemistry, Genetics and Molecular Biology"
+      },
+      "domain": {
+       "id": "https://openalex.org/domains/1",
+       "display_name": "Life Sciences"
+      }
+     },
+     {
+      "id": "https://openalex.org/T12464",
+      "display_name": "Neurological Complications and Syndromes",
+      "value": 0.0001316,
+      "subfield": {
+       "id": "https://openalex.org/subfields/2728",
+       "display_name": "Clinical Neurology"
       },
       "field": {
        "id": "https://openalex.org/fields/27",
@@ -991,178 +952,372 @@
     "counts_by_year": [
      {
       "year": 2026,
-      "works_count": 123,
-      "oa_works_count": 33,
-      "cited_by_count": 2110
+      "works_count": 49,
+      "oa_works_count": 49,
+      "cited_by_count": 1732
      },
      {
       "year": 2025,
-      "works_count": 99,
-      "oa_works_count": 30,
-      "cited_by_count": 1890
+      "works_count": 41,
+      "oa_works_count": 41,
+      "cited_by_count": 1993
      },
      {
       "year": 2024,
-      "works_count": 90,
-      "oa_works_count": 34,
-      "cited_by_count": 1750
+      "works_count": 40,
+      "oa_works_count": 40,
+      "cited_by_count": 2105
      },
      {
       "year": 2023,
-      "works_count": 69,
-      "oa_works_count": 27,
-      "cited_by_count": 1591
+      "works_count": 64,
+      "oa_works_count": 64,
+      "cited_by_count": 2038
      },
      {
       "year": 2022,
-      "works_count": 58,
-      "oa_works_count": 33,
-      "cited_by_count": 1443
+      "works_count": 72,
+      "oa_works_count": 72,
+      "cited_by_count": 2023
      },
      {
       "year": 2021,
-      "works_count": 76,
-      "oa_works_count": 34,
-      "cited_by_count": 1333
+      "works_count": 82,
+      "oa_works_count": 82,
+      "cited_by_count": 2059
      },
      {
       "year": 2020,
-      "works_count": 108,
-      "oa_works_count": 68,
-      "cited_by_count": 1013
+      "works_count": 78,
+      "oa_works_count": 78,
+      "cited_by_count": 1753
      },
      {
       "year": 2019,
-      "works_count": 70,
-      "oa_works_count": 34,
-      "cited_by_count": 524
+      "works_count": 57,
+      "oa_works_count": 57,
+      "cited_by_count": 1482
      },
      {
       "year": 2018,
-      "works_count": 71,
-      "oa_works_count": 27,
-      "cited_by_count": 283
+      "works_count": 62,
+      "oa_works_count": 62,
+      "cited_by_count": 1347
      },
      {
       "year": 2017,
-      "works_count": 47,
-      "oa_works_count": 9,
-      "cited_by_count": 208
+      "works_count": 68,
+      "oa_works_count": 68,
+      "cited_by_count": 1284
      },
      {
       "year": 2016,
-      "works_count": 38,
-      "oa_works_count": 8,
-      "cited_by_count": 104
+      "works_count": 76,
+      "oa_works_count": 76,
+      "cited_by_count": 1265
      },
      {
       "year": 2015,
-      "works_count": 40,
-      "oa_works_count": 34,
-      "cited_by_count": 88
+      "works_count": 67,
+      "oa_works_count": 67,
+      "cited_by_count": 1242
      },
      {
       "year": 2014,
-      "works_count": 70,
-      "oa_works_count": 69,
-      "cited_by_count": 28
+      "works_count": 157,
+      "oa_works_count": 157,
+      "cited_by_count": 1052
      },
      {
       "year": 2013,
-      "works_count": 1,
-      "oa_works_count": 0,
-      "cited_by_count": 0
+      "works_count": 109,
+      "oa_works_count": 109,
+      "cited_by_count": 984
      },
      {
       "year": 2012,
-      "works_count": 13,
-      "oa_works_count": 0,
-      "cited_by_count": 2
+      "works_count": 92,
+      "oa_works_count": 92,
+      "cited_by_count": 874
+     },
+     {
+      "year": 2011,
+      "works_count": 98,
+      "oa_works_count": 98,
+      "cited_by_count": 0
      },
      {
       "year": 2010,
-      "works_count": 1,
-      "oa_works_count": 0,
+      "works_count": 95,
+      "oa_works_count": 95,
+      "cited_by_count": 0
+     },
+     {
+      "year": 2009,
+      "works_count": 105,
+      "oa_works_count": 105,
       "cited_by_count": 0
      },
      {
       "year": 2008,
-      "works_count": 5,
-      "oa_works_count": 1,
+      "works_count": 119,
+      "oa_works_count": 119,
       "cited_by_count": 0
      },
      {
       "year": 2007,
-      "works_count": 2,
-      "oa_works_count": 0,
+      "works_count": 100,
+      "oa_works_count": 100,
       "cited_by_count": 0
      },
      {
       "year": 2006,
       "works_count": 9,
-      "oa_works_count": 0,
+      "oa_works_count": 9,
       "cited_by_count": 0
      },
      {
       "year": 2005,
+      "works_count": 19,
+      "oa_works_count": 19,
+      "cited_by_count": 0
+     },
+     {
+      "year": 2004,
+      "works_count": 5,
+      "oa_works_count": 5,
+      "cited_by_count": 0
+     },
+     {
+      "year": 2003,
+      "works_count": 31,
+      "oa_works_count": 31,
+      "cited_by_count": 0
+     },
+     {
+      "year": 2002,
+      "works_count": 3,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1997,
+      "works_count": 2,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1993,
+      "works_count": 2,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1992,
+      "works_count": 2,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1991,
+      "works_count": 7,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1990,
+      "works_count": 2,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1989,
+      "works_count": 3,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1988,
       "works_count": 5,
       "oa_works_count": 0,
       "cited_by_count": 0
      },
      {
-      "year": 2004,
+      "year": 1987,
+      "works_count": 4,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1986,
+      "works_count": 1,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1985,
+      "works_count": 1,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1983,
+      "works_count": 1,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1982,
+      "works_count": 2,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1981,
+      "works_count": 2,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1979,
+      "works_count": 5,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1978,
+      "works_count": 2,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1967,
+      "works_count": 1,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1966,
+      "works_count": 1,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1963,
+      "works_count": 1,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1961,
+      "works_count": 3,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1960,
+      "works_count": 2,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1959,
+      "works_count": 3,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1958,
+      "works_count": 3,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1957,
+      "works_count": 1,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1956,
+      "works_count": 3,
+      "oa_works_count": 0,
+      "cited_by_count": 0
+     },
+     {
+      "year": 1955,
       "works_count": 3,
       "oa_works_count": 0,
       "cited_by_count": 0
      }
     ],
-    "works_api_url": "https://api.openalex.org/works?filter=primary_location.source.id:S4210173877",
+    "works_api_url": "https://api.openalex.org/works?filter=primary_location.source.id:S80339509",
     "updated_date": "2026-12-21T22:22:43",
     "created_date": "2016-06-24T00:00:00"
    }
   ],
-  "https://api.crossref.org/journals/2194-802X": [
+  "https://api.crossref.org/journals/0022-3859": [
    200,
    {
     "status": "ok",
     "message-type": "journal",
     "message-version": "1.0.0",
     "message": {
-     "last-status-check-time": 1791250330980,
+     "last-status-check-time": 1791248235125,
      "counts": {
-      "current-dois": 282,
-      "backfile-dois": 629,
-      "total-dois": 911
+      "current-dois": 119,
+      "backfile-dois": 1509,
+      "total-dois": 1628
      },
      "breakdowns": {
       "dois-by-issued-year": [
        [
-        2020,
-        100
+        2014,
+        132
        ],
        [
-        2025,
+        2008,
+        119
+       ],
+       [
+        2013,
+        106
+       ],
+       [
+        2009,
+        101
+       ],
+       [
+        2007,
         99
        ],
        [
-        2026,
-        93
+        2011,
+        98
        ],
        [
-        2024,
+        2010,
+        92
+       ],
+       [
+        2012,
         90
        ],
        [
         2021,
-        76
+        83
        ],
        [
-        2023,
-        69
+        2020,
+        78
        ],
        [
-        2014,
-        69
+        2015,
+        77
+       ],
+       [
+        2022,
+        72
        ],
        [
         2019,
@@ -1170,203 +1325,217 @@
        ],
        [
         2018,
-        65
-       ],
-       [
-        2022,
-        58
+        68
        ],
        [
         2017,
-        47
-       ],
-       [
-        2015,
-        39
+        68
        ],
        [
         2016,
+        66
+       ],
+       [
+        2023,
+        64
+       ],
+       [
+        2025,
+        41
+       ],
+       [
+        2024,
+        40
+       ],
+       [
+        2026,
         38
+       ],
+       [
+        2003,
+        28
        ]
       ]
      },
-     "publisher": "Walter de Gruyter GmbH",
+     "publisher": "Ovid Technologies (Wolters Kluwer) - Medknow Publications",
      "coverage": {
-      "affiliations-current": 0.9432624113475176,
+      "affiliations-current": 1.0,
       "affiliation-ror-ids-backfile": 0.0,
       "similarity-checking-current": 1.0,
       "descriptions-current": 0.0,
       "ror-ids-current": 0.0,
-      "funders-backfile": 0.1224165341812401,
-      "licenses-backfile": 0.2146263910969793,
-      "funders-current": 0.1843971631205674,
-      "affiliations-backfile": 0.8537360890302067,
-      "resource-links-backfile": 1.0,
-      "orcids-backfile": 0.3322734499205087,
+      "funders-backfile": 0.0,
+      "licenses-backfile": 0.0,
+      "funders-current": 0.0,
+      "affiliations-backfile": 0.2001325381047051,
+      "resource-links-backfile": 0.0,
+      "orcids-backfile": 0.0,
       "funder-ror-ids-current": 0.0,
-      "update-policies-current": 0.0,
+      "update-policies-current": 1.0,
       "ror-ids-backfile": 0.0,
-      "orcids-current": 0.6985815602836879,
-      "similarity-checking-backfile": 1.0,
-      "references-backfile": 0.807631160572337,
+      "orcids-current": 0.0,
+      "similarity-checking-backfile": 0.9516235917826374,
+      "references-backfile": 0.9913850231941683,
       "descriptions-backfile": 0.0,
-      "award-numbers-backfile": 0.09062003179650238,
-      "update-policies-backfile": 0.0,
-      "licenses-current": 0.2198581560283688,
-      "award-numbers-current": 0.1453900709219858,
-      "abstracts-backfile": 0.7233704292527822,
-      "resource-links-current": 1.0,
+      "award-numbers-backfile": 0.0,
+      "update-policies-backfile": 0.2299536116633532,
+      "licenses-current": 0.1176470588235294,
+      "award-numbers-current": 0.0,
+      "abstracts-backfile": 0.510934393638171,
+      "resource-links-current": 0.0,
       "affiliation-ror-ids-current": 0.0,
       "funder-ror-ids-backfile": 0.0,
-      "abstracts-current": 0.8297872340425532,
-      "references-current": 0.9326241134751773
+      "abstracts-current": 0.680672268907563,
+      "references-current": 1.0
      },
-     "title": "Diagnosis",
+     "title": "Journal of Postgraduate Medicine",
      "subjects": [],
      "coverage-type": {
       "all": {
-       "last-status-check-time": 1791250330980,
-       "affiliations": 0.8814489571899012,
-       "abstracts": 0.756311745334797,
-       "orcids": 0.4456641053787047,
+       "last-status-check-time": 1791248235125,
+       "affiliations": 0.2585995085995086,
+       "abstracts": 0.5233415233415233,
+       "orcids": 0.0,
        "affiliation-ror-ids": 0.0,
-       "licenses": 0.2162458836443469,
-       "references": 0.8463227222832053,
-       "funders": 0.141602634467618,
-       "similarity-checking": 1.0,
+       "licenses": 0.0085995085995086,
+       "references": 0.992014742014742,
+       "funders": 0.0,
+       "similarity-checking": 0.9551597051597052,
        "funder-ror-ids": 0.0,
-       "award-numbers": 0.1075740944017563,
+       "award-numbers": 0.0,
        "ror-ids": 0.0,
-       "update-policies": 0.0,
-       "resource-links": 1.0,
+       "update-policies": 0.2862407862407862,
+       "resource-links": 0.0,
        "descriptions": 0.0
       },
       "backfile": {
-       "last-status-check-time": 1791250330980,
-       "affiliations": 0.8537360890302067,
-       "abstracts": 0.7233704292527822,
-       "orcids": 0.3322734499205087,
+       "last-status-check-time": 1791248235125,
+       "affiliations": 0.2001325381047051,
+       "abstracts": 0.510934393638171,
+       "orcids": 0.0,
        "affiliation-ror-ids": 0.0,
-       "licenses": 0.2146263910969793,
-       "references": 0.807631160572337,
-       "funders": 0.1224165341812401,
-       "similarity-checking": 1.0,
+       "licenses": 0.0,
+       "references": 0.9913850231941683,
+       "funders": 0.0,
+       "similarity-checking": 0.9516235917826374,
        "funder-ror-ids": 0.0,
-       "award-numbers": 0.09062003179650238,
+       "award-numbers": 0.0,
        "ror-ids": 0.0,
-       "update-policies": 0.0,
-       "resource-links": 1.0,
+       "update-policies": 0.2299536116633532,
+       "resource-links": 0.0,
        "descriptions": 0.0
       },
       "current": {
-       "last-status-check-time": 1791250330980,
-       "affiliations": 0.9432624113475176,
-       "abstracts": 0.8297872340425532,
-       "orcids": 0.6985815602836879,
+       "last-status-check-time": 1791248235125,
+       "affiliations": 1.0,
+       "abstracts": 0.680672268907563,
+       "orcids": 0.0,
        "affiliation-ror-ids": 0.0,
-       "licenses": 0.2198581560283688,
-       "references": 0.9326241134751773,
-       "funders": 0.1843971631205674,
+       "licenses": 0.1176470588235294,
+       "references": 1.0,
+       "funders": 0.0,
        "similarity-checking": 1.0,
        "funder-ror-ids": 0.0,
-       "award-numbers": 0.1453900709219858,
+       "award-numbers": 0.0,
        "ror-ids": 0.0,
-       "update-policies": 0.0,
-       "resource-links": 1.0,
+       "update-policies": 1.0,
+       "resource-links": 0.0,
        "descriptions": 0.0
       }
      },
      "flags": {
       "deposits-abstracts-current": true,
-      "deposits-orcids-current": true,
+      "deposits-orcids-current": false,
       "deposits-affiliation-ror-ids-current": false,
       "deposits": true,
       "deposits-affiliations-backfile": true,
-      "deposits-update-policies-backfile": false,
+      "deposits-update-policies-backfile": true,
       "deposits-similarity-checking-backfile": true,
-      "deposits-award-numbers-current": true,
-      "deposits-resource-links-current": true,
+      "deposits-award-numbers-current": false,
+      "deposits-resource-links-current": false,
       "deposits-ror-ids-current": false,
       "deposits-articles": true,
       "deposits-affiliations-current": true,
       "deposits-affiliation-ror-ids-backfile": false,
-      "deposits-funders-current": true,
+      "deposits-funders-current": false,
       "deposits-references-backfile": true,
       "deposits-funder-ror-ids-current": false,
       "deposits-ror-ids-backfile": false,
       "deposits-abstracts-backfile": true,
-      "deposits-licenses-backfile": true,
-      "deposits-award-numbers-backfile": true,
+      "deposits-licenses-backfile": false,
+      "deposits-award-numbers-backfile": false,
       "deposits-descriptions-current": false,
       "deposits-references-current": true,
-      "deposits-resource-links-backfile": true,
+      "deposits-resource-links-backfile": false,
       "deposits-descriptions-backfile": false,
-      "deposits-orcids-backfile": true,
-      "deposits-funders-backfile": true,
+      "deposits-orcids-backfile": false,
+      "deposits-funders-backfile": false,
       "deposits-funder-ror-ids-backfile": false,
-      "deposits-update-policies-current": false,
+      "deposits-update-policies-current": true,
       "deposits-similarity-checking-current": true,
       "deposits-licenses-current": true
      },
      "ISSN": [
-      "2194-8011",
-      "2194-802X"
+      "0022-3859",
+      "0972-2823"
      ],
      "issn-type": [
       {
        "type": "print",
-       "value": "2194-8011"
+       "value": "0022-3859"
       },
       {
        "type": "electronic",
-       "value": "2194-802X"
+       "value": "0972-2823"
       }
      ]
     }
    }
   ],
-  "https://rdap.verisign.com/com/v1/domain/degruyter.com": [
+  "https://rdap.verisign.com/com/v1/domain/ovid.com": [
    200,
    {
     "objectClassName": "domain",
-    "handle": "809938_DOMAIN_COM-VRSN",
-    "ldhName": "DEGRUYTER.COM",
+    "handle": "1579402_DOMAIN_COM-VRSN",
+    "ldhName": "OVID.COM",
     "links": [
      {
-      "value": "https://rdap.verisign.com/com/v1/domain/degruyter.com",
+      "value": "https://rdap.verisign.com/com/v1/domain/ovid.com",
       "rel": "self",
-      "href": "https://rdap.verisign.com/com/v1/domain/degruyter.com",
+      "href": "https://rdap.verisign.com/com/v1/domain/ovid.com",
       "type": "application/rdap+json"
      },
      {
-      "value": "https://rdap.verisign.com/com/v1/domain/degruyter.com",
+      "value": "https://rdap.verisign.com/com/v1/domain/ovid.com",
       "rel": "related",
-      "href": "https://rdap.registrar.internetx.com/domain/DEGRUYTER.COM",
+      "href": "https://rdap.brandsight.com/v1/domain/OVID.COM",
       "type": "application/rdap+json"
      }
     ],
     "status": [
-     "active"
+     "client delete prohibited",
+     "client transfer prohibited",
+     "client update prohibited"
     ],
     "entities": [
      {
       "objectClassName": "entity",
-      "handle": "151",
+      "handle": "3786",
       "roles": [
        "registrar"
       ],
       "links": [
        {
-        "href": "http://www.internetx.com",
+        "href": "http://gcd.com",
         "type": "text/html",
-        "value": "https://rdap.registrar.internetx.com/",
+        "value": "https://rdap.brandsight.com/v1/",
         "rel": "about"
        }
       ],
       "publicIds": [
        {
         "type": "IANA Registrar ID",
-        "identifier": "151"
+        "identifier": "3786"
        }
       ],
       "vcardArray": [
@@ -1382,7 +1551,7 @@
          "fn",
          {},
          "text",
-         "InterNetX GmbH"
+         "GoDaddy Corporate Domains, LLC"
         ]
        ]
       ],
@@ -1413,13 +1582,13 @@
             "type": "voice"
            },
            "uri",
-           "tel:+49.94159559480"
+           "tel:+1.5189669187"
           ],
           [
            "email",
            {},
            "text",
-           "domain-abuse@internetx.com"
+           "abuse@gcd.com"
           ]
          ]
         ]
@@ -1430,19 +1599,19 @@
     "events": [
      {
       "eventAction": "registration",
-      "eventDate": "1997-12-09T05:00:00Z"
+      "eventDate": "1995-06-13T04:00:00Z"
      },
      {
       "eventAction": "expiration",
-      "eventDate": "2027-12-08T05:00:00Z"
+      "eventDate": "2027-04-30T11:59:59Z"
      },
      {
       "eventAction": "last changed",
-      "eventDate": "2026-12-12T21:53:41Z"
+      "eventDate": "2026-12-04T14:09:12Z"
      },
      {
       "eventAction": "last update of RDAP database",
-      "eventDate": "2026-12-22T15:11:54Z"
+      "eventDate": "2026-12-22T15:54:24Z"
      }
     ],
     "secureDNS": {
@@ -1451,19 +1620,19 @@
     "nameservers": [
      {
       "objectClassName": "nameserver",
-      "ldhName": "NS-1049.AWSDNS-03.ORG"
+      "ldhName": "NS-1217.AWSDNS-24.ORG"
      },
      {
       "objectClassName": "nameserver",
-      "ldhName": "NS-1691.AWSDNS-19.CO.UK"
+      "ldhName": "NS-1753.AWSDNS-27.CO.UK"
      },
      {
       "objectClassName": "nameserver",
-      "ldhName": "NS-211.AWSDNS-26.COM"
+      "ldhName": "NS-266.AWSDNS-33.COM"
      },
      {
       "objectClassName": "nameserver",
-      "ldhName": "NS-986.AWSDNS-59.NET"
+      "ldhName": "NS-825.AWSDNS-39.NET"
      }
     ],
     "rdapConformance": [
@@ -1481,7 +1650,7 @@
        {
         "href": "https://www.verisign.com/domain-names/registration-data-access-protocol/terms-service/index.xhtml",
         "type": "text/html",
-        "value": "https://rdap.verisign.com/com/v1/domain/degruyter.com",
+        "value": "https://rdap.verisign.com/com/v1/domain/ovid.com",
         "rel": "terms-of-service"
        }
       ]
@@ -1495,7 +1664,7 @@
        {
         "href": "https://icann.org/epp",
         "type": "text/html",
-        "value": "https://rdap.verisign.com/com/v1/domain/degruyter.com",
+        "value": "https://rdap.verisign.com/com/v1/domain/ovid.com",
         "rel": "glossary"
        }
       ]
@@ -1509,7 +1678,7 @@
        {
         "href": "https://icann.org/wicf",
         "type": "text/html",
-        "value": "https://rdap.verisign.com/com/v1/domain/degruyter.com",
+        "value": "https://rdap.verisign.com/com/v1/domain/ovid.com",
         "rel": "help"
        }
       ]
@@ -1517,6 +1686,5 @@
     ]
    }
   ]
- },
- "explanation": "There is not enough on record to determine whether the site is real or a clone, and we cannot confirm degruyter.com either way. The domain was registered on 1997-12-09 and the journal has one known clone (diagnosisj.com), but the real site is not on record and not on the known‑clone list. The ISSN 2194‑802X is well‑formed, though this does not identify the operator."
+ }
 }

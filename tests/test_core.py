@@ -38,6 +38,13 @@ class Domains(unittest.TestCase):
         self.assertEqual(domains.registered("www.journals.elsevier.com"), "elsevier.com")
         self.assertEqual(domains.registered("journal.iitd.ac.in"), "iitd.ac.in")
 
+    def test_shared_endings_are_not_sites(self):
+        self.assertEqual(domains.registered("revista.uce.edu.ec"), "uce.edu.ec")
+        self.assertFalse(domains.same_site("a.edu.ec", "b.edu.ec"))
+        self.assertFalse(domains.same_site("gov.br", "gov.br"))
+        self.assertFalse(domains.same_site("real.wordpress.com", "fake.wordpress.com"))
+        self.assertTrue(domains.same_site("www.x.edu.ec", "ojs.x.edu.ec"))
+
     def test_publisher_family(self):
         self.assertTrue(domains.same_site("sciencedirect.com", "journals.elsevier.com"))
         self.assertFalse(domains.same_site("btmsjournal.com", "journals.elsevier.com"))
@@ -108,6 +115,23 @@ class Verdict(unittest.TestCase):
     def test_old_journal_is_measured_from_the_web_era(self):
         row = verdict.rule_domain_age("x.org", {"status": "found", "registered": "1997-03-12"}, JOURNAL)
         self.assertEqual(row["status"], "neutral")
+
+    def test_site_named_real_by_the_list_matches(self):
+        j = dict(JOURNAL, homepages=[{"url": "https://old-home.org/", "source": "OpenAlex", "link": None}])
+        v = verdict.decide(NO_FIELDS, facts(site="sciencedirect.com", journal=j,
+                                            whois={"status": "found", "registered": "2024-09-01"}))
+        self.assertEqual(v["verdict"], "match")
+        self.assertIn("Retraction Watch", v["headline"])
+        self.assertNotIn("bad", [r["status"] for r in v["rows"]])
+
+    def test_named_real_needs_the_same_journal(self):
+        j = dict(JOURNAL, issns=["2008-3645"], homepages=[])
+        v = verdict.decide(NO_FIELDS, facts(site="sciencedirect.com", journal=j, issn="2008-3645"))
+        self.assertEqual(v["verdict"], "unconfirmed")
+
+    def test_listed_beats_named_real(self):
+        e = dict(RW["entries"][0], original_url="https://btmsjournal.com/")
+        self.assertEqual(verdict.decide(NO_FIELDS, facts(site="btmsjournal.com", rw=dict(RW, entries=[e])))["verdict"], "clone")
 
     def test_no_homepage_on_record_is_unconfirmed(self):
         j = dict(JOURNAL, homepages=[])

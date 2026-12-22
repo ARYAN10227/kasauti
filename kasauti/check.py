@@ -17,7 +17,7 @@ ADVICE = {
         "Write to the editor using the address on the registered site, not the one in this email.",
     ],
     "match": [
-        "The link goes to the journal's registered site.",
+        "The link goes to the address on record for this journal.",
         "This says the site is the real one. It does not say the journal is a good one, so still ask your guide.",
     ],
     "unconfirmed": [
@@ -91,12 +91,13 @@ def check(text, fetcher=None, use_list=True, extra_titles=(), rw_data=None):
                     break
 
         pages = [domains.host_of(p["url"]) for p in (journal or {}).get("homepages", [])]
+        pages += [domains.host_of(u) for u in verdict.real_urls(journal, code if code and issn.is_valid(code) else None, rw)]
         site = None
         if hosts:
             site = next((h for h in hosts if listed and h in listed["clone_hosts"]), None) \
                 or next((h for h in hosts if pages and not any(domains.same_site(h, p) for p in pages)), None) \
                 or hosts[0]
-        whois = sources.rdap(f, site) if site else None
+        whois = sources.rdap(f, site) if site and not domains.on_shared_host(site) else None
 
     out = verdict.decide(fields, {
         "site": site, "issn": code, "issn_valid": issn.is_valid(code) if code else False,

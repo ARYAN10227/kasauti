@@ -20,6 +20,14 @@ def _load_case(case_id):
         return None
 
 
+def _load_backtest(name):
+    try:
+        with open(os.path.join(os.path.dirname(CASES_DIR), "..", "backtest", name), encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
 def cases():
     """The bundled cases: label and text only. The recordings stay on the server."""
     out = []
@@ -28,12 +36,7 @@ def cases():
             c = _load_case(name[:-5])
             if c:
                 out.append({k: c[k] for k in ("id", "label", "hint", "text", "recorded")})
-    try:
-        with open(os.path.join(os.path.dirname(CASES_DIR), "..", "backtest", "summary.json"), encoding="utf-8") as fh:
-            backtest = json.load(fh)
-    except (OSError, ValueError):
-        backtest = None
-    return 200, {"cases": out, "backtest": backtest}
+    return 200, {"cases": out, "backtest": _load_backtest("summary.json"), "chatbot": _load_backtest("chatbot.json")}
 
 
 def run_check(body):
