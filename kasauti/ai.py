@@ -162,8 +162,10 @@ def facts_for(result):
     # "Found in OpenAlex, Crossref" is about the journal, but models read it as "both hold this address".
     rows = [f"- {r['title']}. {re.sub(r' Found in [^.]*[.]$', '', r['detail'])}" for r in result["rows"]
             if r["rule"] != "pressure" and (r["rule"], r["status"]) not in _PROVES_NOTHING]
+    # Only a settled verdict may call the registry's address "the real site".
+    held = "Real site" if result["verdict"] in ("clone", "match") else "Address a registry holds for the journal"
     return "\n".join([f"Verdict: {_MEANING[result['verdict']]}", result["headline"],
-                      f"Real site: {result['real_site'] or 'not on record'}"] + rows)
+                      f"{held}: {result['real_site'] or 'not on record'}"] + rows)
 
 
 def explain(result, timeout=8, lang="en"):

@@ -86,6 +86,6 @@ def problem(said, verdict):
     else:  # unconfirmed
         if any(w in s for w in _LABELS) or _SURE.search(s):
             return "contradicts the verdict: takes a side"
-        if any(re.search(r"(?:क्लोन|असली)[^।]*है", x) and not re.search(r"नहीं|या |कि ", x) and not _hedged(x) for x in sentences):
+        if any(re.search(r"(?:क्लोन|असली|वास्तविक)[^।]*है", x) and not re.search(r"नहीं|या |कि ", x) and not _hedged(x) for x in sentences):
             return "contradicts the verdict: takes a side"
     return ""

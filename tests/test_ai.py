@@ -127,6 +127,7 @@ class Hindi(unittest.TestCase):
     def test_cant_confirm_may_not_take_a_side(self):
         self.assertTrue(self.hi("रिकॉर्ड में इतनी जानकारी नहीं है कि कहा जा सके कि btmsjournal.com असली है या क्लोन।", "unconfirmed"))
         self.assertIsNone(self.hi("btmsjournal.com एक क्लोन है। रिकॉर्ड में जर्नल 1879 से दर्ज है।", "unconfirmed"))
+        self.assertIsNone(self.hi("रिकॉर्ड में पर्याप्त जानकारी नहीं है। वास्तविक साइट https://www.sciencedirect.com/journal/x है, जो 1879 से दर्ज है।", "unconfirmed"))
 
     def test_real_site_may_not_be_called_good(self):
         self.assertIsNone(self.hi("btmsjournal.com इस जर्नल की दर्ज साइट है और यह एक प्रतिष्ठित जर्नल है, जो 1879 से छप रहा है।", "match"))

@@ -1687,5 +1687,6 @@
    }
   ]
  },
- "explanation": "The journal is listed at http://www.jpgmonline.com/ and has been publishing since 1955. The site ovid.com is not on the known-clone list and is not the registry address, but there is not enough on record to say whether it is real or a clone."
+ "explanation": "The journal is listed at http://www.jpgmonline.com/ and has been publishing since 1955. The site ovid.com is not on the known-clone list and is not the registry address, but there is not enough on record to say whether it is real or a clone.",
+ "explanation_hi": "रिकॉर्ड में पर्याप्त जानकारी नहीं है कि यह साइट असली है या क्लोन। वास्तविक साइट http://www.jpgmonline.com/ है, जिसे OpenAlex और 'Journal of Postgraduate Medicine' (Medknow, 1955 से) के रूप में दर्ज किया गया है। ovid.com को अभी तक क्लोन सूची में नहीं पाया गया, इसलिए पुष्टि नहीं की जा सकती।"
 }
