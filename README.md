@@ -45,15 +45,18 @@ That last check came from testing. The model turned "probably not the real journ
 
 The models are `gpt-oss-120b` and `gpt-oss-20b`, run by Groq. When one has used up its free daily quota, or its text fails the check, the next one is asked, with `qwen3.8-27b` last.
 
-### How we used AI to build it
+### How we built it, and where AI lent a hand
 
-| Area | What we decided and did | Where AI helped |
+Kasauti is our project. We chose the problem, set the direction, tested it and made every call. Claude Code was the helping hand: it wrote code and drafts under our direction, and nothing went public without our say.
+
+| Area | What we did | Where AI lent a hand |
 |---|---|---|
-| Idea and scope | Aryan picked the idea, approved the scope and agreed to pitch on sourced proof | Claude Code researched the problem and proposed options |
-| Code and tests | Approved the scope and each public step; Akash helped with the front end, Arka with testing | Claude Code drafted most of the code and tests to our brief |
-| Numbers | Agreed to publish every result, including the chatbot beating our rules | Claude Code wrote and ran the backtest scripts |
-| Hindi | Approved adding it | Claude Code drafted the fixed Hindi lines; the Groq model writes the Hindi explanation |
-| Video | Chose the voice, approved the Hindi scene and published it | Claude Code drafted the script and recorded the screen; the narration is an AI clone of Aryan's own voice |
+| Idea and scope | Aryan picked the idea, set the scope and chose to pitch on sourced proof | Researched the problem and laid out options |
+| Building | Aryan led the build and decided what went in; Akash helped with the front end and deployment | Wrote code to our direction |
+| Testing | Aryan and Arka tested it; the problems found were fixed and each fix got a test | Wrote the tests and ran the backtest scripts |
+| Numbers | Chose to publish every result, including the chatbot beating our rules | Ran the comparisons |
+| Hindi | Aryan asked for Hindi so more scholars can read the answer | Drafted the fixed Hindi lines; the Groq model writes the Hindi explanation |
+| Video | Aryan chose the voice and the scenes, and published it | Drafted the script and recorded the screen; the narration is an AI clone of Aryan's own voice |
 
 ## How well it works
 
@@ -142,7 +145,7 @@ Kasauti has no database and does not store what you paste. To limit abuse, the s
 
 - [Retraction Watch Hijacked Journal Checker](https://retractionwatch.com/the-retraction-watch-hijacked-journal-checker/), created by Anna Abalkina with Retraction Watch. We found no licence on it, so this repo holds no copy of the list. Kasauti reads their public sheet when it runs, and the saved samples keep only the entries they use.
 - Journal records: [OpenAlex](https://openalex.org), [Crossref](https://www.crossref.org) and [DOAJ](https://doaj.org). Domain dates: RDAP.
-- We used Claude Code as our coding assistant. It drafted most of the code, tests and docs to our brief.
+- Claude Code was our coding assistant. It wrote code, tests and docs under our direction; the idea, the decisions and the testing are ours.
 - The narration in the demo video is an AI clone of Aryan's own voice, made on his own computer.
 
 ## Team
