@@ -2,7 +2,7 @@
 
 **Is this journal the real one?** Paste the acceptance email before you pay the fee.
 
-**Live:** https://kasauti-two.vercel.app (no sign-up, and three sample emails are ready to click)
+**Live:** https://kasauti-two.vercel.app (no sign-up, three sample emails ready to click, answers in English or Hindi)
 
 ![Kasauti calling btmsjournal.com a clone, with its evidence listed underneath](docs/clone.png)
 
@@ -24,6 +24,7 @@ Kasauti takes the email, a link or an ISSN and compares the site with public rec
 1. Open the live site and click **A clone**. The email looks normal. The site in it was registered in 2024, and the journal has published since 1879.
 2. Click **The real journal**. This journal has been cloned, but the email links to its real site.
 3. Click **Can't tell**. The journal is real, but the registry holds another address for it, so Kasauti won't say yes or no.
+4. Click **हिंदी** next to the button. The answer, the explanation and the advice switch to Hindi.
 
 We wrote the three sample emails. The sites, journals and registry answers in them are real, and they are saved, so the samples still work if a registry is down.
 
@@ -36,7 +37,19 @@ Rules in code decide the answer. AI does two smaller jobs:
 
 That last check came from testing. The model turned "probably not the real journal" into "is not the real journal", and once called a payment request "likely fraudulent" when the email never mentioned a payment. Both kinds of sentence are now dropped, and each has a test. When the AI's text is dropped or no model answers, you still get the answer and the evidence.
 
+**In Hindi too.** Many of the scholars this is for read Hindi more easily than English. Click **हिंदी** and the AI writes the explanation in Hindi from the same findings. Code checks it the same way, and reads Hindi digits as numbers. It also drops Hindi text that accuses anyone, loses the word शायद (probably) or takes a side when the answer is "can't confirm". The Hindi answer line and advice are fixed translations of ours, and the evidence stays in English so you can match it with the sources.
+
 The models are `gpt-oss-120b` and `gpt-oss-20b`, run by Groq.
+
+### How we used AI to build it
+
+| Area | What we decided and did | Where AI helped |
+|---|---|---|
+| Idea and scope | Picked the problem, approved the scope, and chose to pitch on sourced proof | Claude Code researched the problem and proposed options |
+| Code and tests | Reviewed the design and approved each stage and each public step | Claude Code drafted most of the code and tests to our brief |
+| Numbers | Chose to publish every result, including the chatbot beating our rules | Claude Code wrote and ran the backtest scripts |
+| Hindi | Aryan reads the Hindi wording as a Hindi speaker | Claude Code drafted the fixed Hindi lines; the Groq model writes the Hindi explanation |
+| Video | Chose the script and the voice | The narration is an AI clone of Aryan's own voice |
 
 ## How well it works
 
@@ -88,17 +101,21 @@ python3 backtest/chatbot.py          # the chatbot comparison, needs Claude Code
 
 ## How it is built
 
-```
-email ─> reader.py ─> check.py ─> verdict.py ─> page
-         (fields)     (lookups)   (rules)
-             │            │            │
-           ai.py      sources.py     ai.py
-        (name, only   OpenAlex, Crossref,   (wording,
-         if needed)   DOAJ, RDAP, the list   checked)
+```mermaid
+flowchart LR
+    E[Email, link or ISSN] --> R[reader.py<br>finds site, ISSN, name]
+    R -- no name found --> T[ai.py<br>AI finds the name]
+    T -- kept only if it is in the email --> C
+    R --> C[check.py<br>runs the lookups]
+    S[(OpenAlex, Crossref, DOAJ,<br>RDAP, Retraction Watch list)] --> C
+    C --> V[verdict.py<br>rules decide, no AI]
+    V --> X[ai.py<br>AI words the findings<br>in English or Hindi]
+    X -- dropped if it adds or contradicts --> P[Page]
+    V --> P
 ```
 
 - `kasauti/verdict.py` holds the rules. It uses no network and no AI, so every rule has a test.
-- `kasauti/sources.py` does all the registry lookups. `kasauti/ai.py` does the AI calls and checks what comes back.
+- `kasauti/sources.py` does all the registry lookups. `kasauti/ai.py` does the AI calls and checks what comes back. `kasauti/hindi.py` holds the Hindi wording and its checks.
 - `public/` is the page: plain HTML, CSS and JavaScript.
 - `api/` holds two Vercel functions. `server.py` runs the same code locally.
 
@@ -109,7 +126,8 @@ email ─> reader.py ─> check.py ─> verdict.py ─> page
 - "Can't confirm" is the most common answer for a clone nobody has reported.
 - It does not check claims such as "Scopus indexed" yet.
 - Endings such as `ac.in` come from a short list and a general rule, not the full Public Suffix List.
-- There is no rate limit of our own. If the free AI quota runs out, answers come without the AI text.
+- The rate limit lives in each server copy's memory, so it is best effort. If the free AI quota runs out, answers come without the AI text.
+- In Hindi, only the answer, the explanation and the advice are translated. The checks on Hindi text are cruder than the English ones, so more explanations are dropped.
 
 ## Privacy
 
