@@ -4,6 +4,8 @@
 
 **Live:** https://kasauti-two.vercel.app (no sign-up, and three sample emails are ready to click)
 
+![Kasauti calling btmsjournal.com a clone, with its evidence listed underneath](docs/clone.png)
+
 A cloned journal copies a real journal's name and ISSN onto its own website, "accepts" papers within days and collects the publishing fee. The real journal has never heard of the paper.
 
 Kasauti takes the email, a link or an ISSN and compares the site with public records. It gives one of four answers and links the source of each finding where there is one:

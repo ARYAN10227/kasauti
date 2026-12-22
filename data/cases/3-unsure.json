@@ -1687,5 +1687,5 @@
    }
   ]
  },
- "explanation": "The check found insufficient evidence to determine if ovid.com is the genuine site or a clone. The journal is listed at http://www.jpgmonline.com/ and appears in OpenAlex and Crossref as Journal of Postgraduate Medicine, publishing since 1955. ovid.com is not on the known-clone list, but its status remains unconfirmed."
+ "explanation": "The journal is listed at http://www.jpgmonline.com/ and has been publishing since 1955. The site ovid.com is not on the known-clone list and is not the registry address, but there is not enough on record to say whether it is real or a clone."
 }
