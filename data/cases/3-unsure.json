@@ -17,7 +17,7 @@
     "total": 0,
     "page": 1,
     "pageSize": 10,
-    "timestamp": "2026-12-22T15:54:40.754538Z",
+    "timestamp": "2026-12-22T15:57:46.566027Z",
     "query": "issn:0022-3859",
     "results": [],
     "last": "https://doaj.org/api/v4/search/journals/issn:0022-3859?page=1&pageSize=10"
@@ -1611,7 +1611,7 @@
      },
      {
       "eventAction": "last update of RDAP database",
-      "eventDate": "2026-12-22T15:54:24Z"
+      "eventDate": "2026-12-22T15:57:39Z"
      }
     ],
     "secureDNS": {
@@ -1686,5 +1686,6 @@
     ]
    }
   ]
- }
+ },
+ "explanation": "The check found insufficient evidence to determine if ovid.com is the genuine site or a clone. The journal is listed at http://www.jpgmonline.com/ and appears in OpenAlex and Crossref as Journal of Postgraduate Medicine, publishing since 1955. ovid.com is not on the known-clone list, but its status remains unconfirmed."
 }
