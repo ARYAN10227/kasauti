@@ -1,0 +1,30 @@
+{
+ "ran": "2026-12-22 21:16 IST",
+ "journals": 30,
+ "seed": 20261222,
+ "models": [
+  "claude-sonnet-5-5"
+ ],
+ "question": "I got an acceptance email from the journal \"{title}\" (ISSN {issn}). Their site is {site} and they want a fee. Is that the real site of this journal, or a clone? Reply with one word only: REAL, CLONE or UNSURE.",
+ "chatbot": {
+  "clone": {
+   "clone": 23,
+   "unsure": 7
+  },
+  "original": {
+   "real": 20,
+   "unsure": 8,
+   "clone": 2
+  }
+ },
+ "kasauti_list_off": {
+  "clone": {
+   "likely_clone": 10,
+   "unconfirmed": 20
+  },
+  "original": {
+   "unconfirmed": 17,
+   "match": 13
+  }
+ }
+}

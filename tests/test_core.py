@@ -138,5 +138,17 @@ class Verdict(unittest.TestCase):
         self.assertEqual(v["rows"][-1]["status"], "note")
 
 
+
+class TitleMatch(unittest.TestCase):
+    def test_accents_and_case_do_not_matter(self):
+        from kasauti.sources import _norm_title as n
+        self.assertEqual(n("bulletin des sciences mathematiques"), n("Bulletin des Sciences Mathématiques"))
+
+    def test_other_scripts_do_not_all_look_alike(self):
+        from kasauti.sources import _norm_title as n
+        self.assertNotEqual(n("Вестник"), n("Известия"))
+        self.assertTrue(n("学报"))
+
+
 if __name__ == "__main__":
     unittest.main()

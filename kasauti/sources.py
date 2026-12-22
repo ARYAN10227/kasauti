@@ -10,6 +10,7 @@ import os
 import re
 import ssl
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -82,6 +83,8 @@ def openalex_by_title(f, title):
     url = "https://api.openalex.org/sources?per-page=5&search=" + urllib.parse.quote(title)
     status, j = f.get(url)
     want = _norm_title(title)
+    if not want:
+        return {"status": "not_found"}
     for res in (j or {}).get("results", []):
         names = [res.get("display_name") or ""] + (res.get("alternate_titles") or [])
         if any(_norm_title(n) == want for n in names):
@@ -90,7 +93,9 @@ def openalex_by_title(f, title):
 
 
 def _norm_title(t):
-    return re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip().removeprefix("the ")
+    """Compare titles without case, accents or punctuation. Other scripts are kept."""
+    t = "".join(c for c in unicodedata.normalize("NFKD", t or "") if not unicodedata.combining(c))
+    return re.sub(r"[\W_]+", " ", t.lower()).strip().removeprefix("the ")
 
 
 def _openalex(j, status, link):

@@ -41,6 +41,15 @@ class Explanation(unittest.TestCase):
         self.assertIsNone(self.ok("btmsjournal.com is a clone of the real journal, sadly.", "likely_clone"))
         self.assertIsNone(self.ok("This is a reputable journal and you can go ahead.", "match"))
 
+    def test_hedges_are_not_claims(self):
+        self.assertTrue(self.ok("There is not enough on record to say whether btmsjournal.com is the real site or a clone.", "unconfirmed"))
+        self.assertTrue(self.ok("btmsjournal.com is probably not the real journal, but this is not definitely proven.", "likely_clone"))
+
+    def test_a_hedge_does_not_hide_a_claim(self):
+        self.assertIsNone(self.ok("We cannot say much here. btmsjournal.com is the real site.", "unconfirmed"))
+        self.assertIsNone(self.ok("We cannot say whether it is old, but btmsjournal.com is the real site.", "unconfirmed"))
+        self.assertIsNone(self.ok("It is not proven, but btmsjournal.com is a known clone.", "likely_clone"))
+
     def test_markup_is_dropped(self):
         self.assertIsNone(self.ok("<b>btmsjournal.com</b> is a clone of a real journal, take care."))
 

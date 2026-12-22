@@ -16,6 +16,7 @@ AI_READ_MODEL.
 import json
 import os
 import re
+import sys
 import urllib.error
 import urllib.request
 
@@ -64,7 +65,8 @@ def _chat(model, system, user, timeout):
             reply = json.loads(r.read(200_000).decode("utf-8", "replace"))
         out = json.loads(reply["choices"][0]["message"]["content"])
         return out if isinstance(out, dict) else None
-    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError):
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError, KeyError, IndexError, TypeError) as e:
+        print("model call failed:", type(e).__name__, getattr(e, "code", ""), file=sys.stderr)
         return None
 
 
@@ -98,22 +100,36 @@ _FORBIDDEN = {
 }
 
 
+# "We cannot say whether this is the real site" is a hedge, not a claim. A hedge ends at a
+# comma, a "but" or the end of the sentence. The dot inside a site's name does not end it.
+_REST = r"(?:(?!,|[.;:](?:\s|$)|\bbut\b).)*"
+_HEDGE = re.compile(r"\b(?:whether|if)\b" + _REST +
+                    r"|\b(?:not|never|cannot|can't|unable to)\b(?: \w+){0,4} "
+                    r"(?:confirm\w*|prove\w*|definite\w*|certain\w*|say|tell|determine\w*)\b" + _REST, re.I)
+
+
 def accept_explanation(said, verdict, facts):
     """The explanation, if it only says what the evidence says. Otherwise None."""
+    return _judge(said, verdict, facts)[0]
+
+
+def _judge(said, verdict, facts):
+    """(accepted text or None, why it was dropped)."""
     if not isinstance(said, str):
-        return None
+        return None, "no text"
     said = _squash(said)
     if not 20 <= len(said) <= 600 or re.search(r"[<>{}\[\]*#]|https?:", said):
-        return None
+        return None, "length or markup"
     linked, mail = domains.find_hosts(said)
     known = facts.lower()
     if any(h not in known for h in linked + mail):
-        return None
+        return None, "site not in evidence"
     if any(n not in re.findall(r"\d+", facts) for n in re.findall(r"\d+", said)):
-        return None
-    if re.search(_FORBIDDEN[verdict], said, re.I):
-        return None
-    return said
+        return None, "number not in evidence"
+    clash = re.search(_FORBIDDEN[verdict], _HEDGE.sub(" ", said), re.I)
+    if clash:
+        return None, "contradicts the verdict: " + clash.group(0)
+    return said, ""
 
 
 def facts_for(result):
@@ -128,4 +144,7 @@ def explain(result, timeout=8):
         return None
     facts = facts_for(result)
     out = _chat(os.environ.get("AI_MODEL", MODEL), _EXPLAIN, facts, timeout)
-    return accept_explanation((out or {}).get("explanation"), result["verdict"], facts)
+    said, why = _judge((out or {}).get("explanation"), result["verdict"], facts)
+    if why:  # the reason only, never the text, so nothing a visitor pasted reaches the logs
+        print("explanation dropped:", why, file=sys.stderr)
+    return said
