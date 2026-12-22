@@ -53,9 +53,9 @@ Kasauti is our project. We chose the problem, set the direction, tested it and m
 |---|---|---|
 | Idea and scope | Aryan picked the idea, set the scope and chose to pitch on sourced proof | Researched the problem and laid out options |
 | Building | Aryan led the build and decided what went in; Akash helped with the front end and deployment | Wrote code to our direction |
-| Testing | Aryan and Arka tested it; the problems found were fixed and each fix got a test | Wrote the tests and ran the backtest scripts |
+| Testing | Aryan and Arka tested it | Wrote the automated tests, ran the backtest and tried more inputs on the live site |
 | Numbers | Chose to publish every result, including the chatbot beating our rules | Ran the comparisons |
-| Hindi | Aryan asked for Hindi so more scholars can read the answer | Drafted the fixed Hindi lines; the Groq model writes the Hindi explanation |
+| Hindi | Aryan approved adding Hindi and a Hindi scene in the video | Suggested it and drafted the fixed Hindi lines; the Groq model writes the Hindi explanation |
 | Video | Aryan chose the voice and the scenes, and published it | Drafted the script and recorded the screen; the narration is an AI clone of Aryan's own voice |
 
 ## How well it works
