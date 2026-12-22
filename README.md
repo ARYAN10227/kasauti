@@ -4,9 +4,9 @@
 
 **Live:** https://kasauti-two.vercel.app (no sign-up, three sample emails ready to click, answers in English or Hindi)
 
-**Video (2:32):** https://youtu.be/34fINbMamlE
+[![Play the Kasauti demo video on YouTube (2:32)](docs/video.png)](https://youtu.be/34fINbMamlE)
 
-[![Watch the Kasauti demo video](docs/video.png)](https://youtu.be/34fINbMamlE)
+**▶ Click the picture to watch the demo (2:32)**, or open https://youtu.be/34fINbMamlE
 
 ![Kasauti calling btmsjournal.com a clone, with its evidence listed underneath](docs/clone.png)
 
@@ -132,7 +132,7 @@ flowchart TD
 - A bare link works only when the journal's name is in the address and the registry holds that same site. That guess can confirm a site but never accuse one. Otherwise Kasauti asks for the ISSN or the whole email.
 - Endings such as `ac.in` come from a short list and a general rule, not the full Public Suffix List.
 - The rate limit lives in each server copy's memory, so it is best effort. If the free AI quota runs out, answers come without the AI text.
-- In Hindi, only the answer, the explanation and the advice are translated. The checks on Hindi text are cruder than the English ones, so more explanations are dropped.
+- In Hindi, the page, the answer, the explanation and the advice are translated, but the evidence stays in English. The checks on Hindi text are cruder than the English ones, so more explanations are dropped.
 
 ## Privacy
 
