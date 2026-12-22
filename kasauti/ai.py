@@ -143,10 +143,14 @@ def _judge(said, verdict, facts):
     return said, ""
 
 
+# A valid ISSN and an unremarkable domain date. Models read both as support for the site.
+_PROVES_NOTHING = {("issn", "good"), ("age", "neutral")}
+
+
 def facts_for(result):
-    """Our evidence rows. Not the email's wording, and not a valid ISSN, which proves nothing."""
+    """Our evidence rows, without the email's wording and without rows that prove nothing."""
     rows = [f"- {r['title']}. {r['detail']}" for r in result["rows"]
-            if r["rule"] != "pressure" and not (r["rule"] == "issn" and r["status"] == "good")]
+            if r["rule"] != "pressure" and (r["rule"], r["status"]) not in _PROVES_NOTHING]
     return "\n".join([f"Verdict: {_MEANING[result['verdict']]}", result["headline"],
                       f"Real site: {result['real_site'] or 'not on record'}"] + rows)
 

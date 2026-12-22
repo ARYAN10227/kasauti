@@ -8,8 +8,9 @@ from kasauti import ai
 EMAIL = "dear sir ur paper is selected for the bulletin des  sciences mathématiques, kindly deposit 4500 today"
 RESULT = {"verdict": "clone", "headline": "btmsjournal.com is a clone of a real journal.",
           "real_site": "https://www.sciencedirect.com/journal/x",
-          "rows": [{"rule": "age", "title": "Domain registered in 2024, journal publishing since 1879", "detail": "Late."},
-                   {"rule": "pressure", "title": "Wording", "detail": "SECRET-FROM-EMAIL"}]}
+          "rows": [{"rule": "age", "status": "warn", "title": "Domain registered in 2024, journal publishing since 1879", "detail": "Late."},
+                   {"rule": "issn", "status": "good", "title": "ISSN is well-formed", "detail": "VALID-ISSN"},
+                   {"rule": "pressure", "status": "note", "title": "Wording", "detail": "SECRET-FROM-EMAIL"}]}
 FACTS = ai.facts_for(RESULT)
 
 
@@ -67,6 +68,10 @@ class Explanation(unittest.TestCase):
 
     def test_model_never_sees_the_email_when_explaining(self):
         self.assertNotIn("SECRET-FROM-EMAIL", FACTS)
+
+    def test_rows_that_prove_nothing_are_left_out(self):
+        self.assertNotIn("VALID-ISSN", FACTS)
+        self.assertIn("1879", FACTS)
 
 
 class Failure(unittest.TestCase):
