@@ -36,6 +36,7 @@ _EXPLAIN = ("You explain a finished check to a worried PhD scholar in India who 
             "The verdict was decided by code. Do not change it, soften it or add to it. Use only the facts given. "
             "Write 2 or 3 short plain sentences, under 70 words, no greeting, no lists, no advice. "
             "Do not add any site, date or number that is not in the facts. "
+            "If the verdict says probably, say probably. Do not mention payments, fraud or anyone's motives. "
             'Reply with JSON only: {"explanation": "..."}')
 
 _MEANING = {
@@ -94,11 +95,14 @@ def read_title(text, timeout=6):
 # Wording that would contradict each verdict.
 _FORBIDDEN = {
     "clone": r"\b(safe to pay|is (?:the )?(?:real|genuine|legitimate|official)|not a clone|may be|might be|possibly)\b",
-    "likely_clone": r"\b(safe to pay|is (?:the )?genuine|not a clone|definitely|certainly|confirmed clone|is a (?:known )?clone|proven to be)\b",
+    "likely_clone": r"\b(safe to pay|is (?:the )?genuine|not a clone|definitely|certainly|confirmed clone|is a (?:known )?clone|proven to be|is(?: not|n't) (?:the |a )?(?:real|genuine|legitimate|official|actual))\b",
     "match": r"\b(is a clone|probable clone|likely a clone|fake|scam|high[- ]quality|reputable|trustworthy|safe to pay)\b",
     "unconfirmed": r"\b(is a clone|is (?:the )?(?:real|genuine|legitimate|official) (?:site|journal)|fake|scam|safe to pay|definitely)\b",
 }
 
+
+# Conclusions no rule here can support, whatever the verdict.
+_OVERREACH = re.compile(r"\b(?:fraud\w*|criminal\w*|illegal\w*|steal\w*|stole\w*|theft|payments?|fees?|money)\b", re.I)
 
 # "We cannot say whether this is the real site" is a hedge, not a claim. A hedge ends at a
 # comma, a "but" or the end of the sentence. The dot inside a site's name does not end it.
@@ -117,7 +121,7 @@ def _judge(said, verdict, facts):
     """(accepted text or None, why it was dropped)."""
     if not isinstance(said, str):
         return None, "no text"
-    said = _squash(said)
+    said = _squash(said.replace("\u2011", "-"))  # models like non-breaking hyphens, which break addresses
     if not 20 <= len(said) <= 600 or re.search(r"[<>{}\[\]*#]", said):
         return None, "length or markup"
     if any(u.rstrip(".,;:)") not in facts for u in re.findall(r"https?://\S+", said)):
@@ -129,6 +133,11 @@ def _judge(said, verdict, facts):
     if any(n not in re.findall(r"\d+", facts) for n in re.findall(r"\d+", said)):
         return None, "number not in evidence"
     clash = re.search(_FORBIDDEN[verdict], _HEDGE.sub(" ", said), re.I)
+    over = _OVERREACH.search(said)
+    if over:
+        return None, "goes beyond the evidence: " + over.group(0)
+    if verdict == "likely_clone" and not re.search(r"\b(?:probably|likely)\b", said, re.I):
+        return None, "dropped the word probably"
     if clash:
         return None, "contradicts the verdict: " + clash.group(0)
     return said, ""

@@ -50,6 +50,14 @@ class Explanation(unittest.TestCase):
         self.assertIsNone(self.ok("We cannot say whether it is old, but btmsjournal.com is the real site.", "unconfirmed"))
         self.assertIsNone(self.ok("It is not proven, but btmsjournal.com is a known clone.", "likely_clone"))
 
+    def test_probably_must_stay_probably(self):
+        self.assertTrue(self.ok("btmsjournal.com is probably not the real journal. Its domain dates from 2024.", "likely_clone"))
+        self.assertIsNone(self.ok("btmsjournal.com is not the real journal, so it is likely a clone.", "likely_clone"))
+        self.assertIsNone(self.ok("btmsjournal.com is at an address the registry does not hold.", "likely_clone"))
+
+    def test_accusations_are_dropped(self):
+        self.assertIsNone(self.ok("btmsjournal.com is a clone. Therefore the payment request is likely fraudulent."))
+
     def test_only_addresses_from_the_evidence_pass(self):
         self.assertTrue(self.ok("btmsjournal.com is a clone. The real site is https://www.sciencedirect.com/journal/x."))
         self.assertIsNone(self.ok("btmsjournal.com is a clone. The real site is https://www.sciencedirect.com/pay-here."))
