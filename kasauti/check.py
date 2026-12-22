@@ -1,4 +1,5 @@
 """One call: text in, verdict out. Gathers the facts, then hands them to the rules."""
+import re
 from concurrent.futures import ThreadPoolExecutor
 
 from . import domains, issn, reader, sources, verdict
@@ -25,7 +26,37 @@ ADVICE = {
         "Look the ISSN up on portal.issn.org and compare the address there with the link you were sent.",
         "Ask your guide or librarian before paying anything.",
     ],
+    "need_issn": [  # only a link was pasted, and it did not lead to a journal's record
+        "A link alone was not enough to find the journal. Add its ISSN, the 8-digit number like 1234-5678, or paste the whole email.",
+        "Ask your guide or librarian before paying anything.",
+    ],
 }
+
+_NOT_NAMES = {"www", "journal", "journals", "home", "index", "html", "php", "issue", "issues", "current", "loi", "toc", "about", "article", "articles"}
+
+
+def link_names(text):
+    """Journal names a bare link may contain: nature.com/nature/ -> ["nature"]. Empty if there is more than a link."""
+    bare = re.fullmatch(r"(?:https?://)?([a-z0-9.-]+\.[a-z]{2,})(/[^\s?#]*)?\S*", (text or "").strip(), re.I)
+    if not bare:
+        return []
+    label = domains.registered(bare.group(1)).split(".")[0]
+    words = [w for w in (bare.group(2) or "").split("/") if w] + [label[3:] if label.startswith("the") else label]
+    out = []
+    for w in words:
+        w = re.sub(r"[-_]+", " ", w).strip().lower()
+        if 3 <= len(w) <= 80 and w not in _NOT_NAMES and re.search(r"[a-z]{3}", w) and w not in out:
+            out.append(w)
+    return out[:3]
+
+
+def _journal_behind(f, text, site, pool):
+    """A guess from the link itself. It counts only if the registry holds this very site for that journal,
+    so a guess can confirm a site but can never accuse one."""
+    for r in pool.map(lambda n: sources.openalex_by_title(f, n), link_names(text)):
+        if r["status"] == "found" and r.get("homepage") and domains.same_site(site, domains.host_of(r["homepage"])):
+            return _merge_journal([r])
+    return None
 
 
 def _merge_journal(records):
@@ -90,6 +121,9 @@ def check(text, fetcher=None, use_list=True, extra_titles=(), rw_data=None):
                     journal = _merge_journal([r])
                     break
 
+        if (not journal or journal["status"] != "found") and hosts and not listed and not codes:
+            journal = _journal_behind(f, text, hosts[0], pool) or journal
+
         pages = [domains.host_of(p["url"]) for p in (journal or {}).get("homepages", [])]
         pages += [domains.host_of(u) for u in verdict.real_urls(journal, code if code and issn.is_valid(code) else None, rw)]
         site = None
@@ -103,7 +137,9 @@ def check(text, fetcher=None, use_list=True, extra_titles=(), rw_data=None):
         "site": site, "issn": code, "issn_valid": issn.is_valid(code) if code else False,
         "journal": journal, "whois": whois, "rw": rw,
     })
-    out["advice"] = ADVICE[out["verdict"]]
+    found = bool(journal and journal["status"] == "found")
+    out["advice_id"] = "need_issn" if out["verdict"] == "unconfirmed" and not found and link_names(text) else out["verdict"]
+    out["advice"] = ADVICE[out["advice_id"]]
     out["read"] = {k: fields[k] for k in ("hosts", "issns", "fees", "turnaround")}
     out["read"]["titles"] = titles[:3]
     out["list_updated"] = rw.get("updated")

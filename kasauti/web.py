@@ -70,7 +70,7 @@ def _in(lang, out):
     """The fixed wording in the visitor's language. The evidence rows stay as the rules wrote them."""
     out["lang"] = lang
     if lang == "hi":
-        out["hi"] = {"headline": hindi.headline(out), "advice": hindi.ADVICE[out["verdict"]]}
+        out["hi"] = {"headline": hindi.headline(out), "advice": hindi.ADVICE[out["advice_id"]]}
     return out
 
 

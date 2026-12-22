@@ -137,7 +137,8 @@ class Hindi(unittest.TestCase):
         self.assertEqual(set(hindi.ADVICE), set(check.ADVICE))
         for v, n in check.ADVICE.items():
             self.assertEqual(len(hindi.ADVICE[v]), len(n))
-            self.assertIn("x.org", hindi.headline({"verdict": v, "site": "x.org", "headline": ""}))
+            if v != "need_issn":  # advice only, not a verdict
+                self.assertIn("x.org", hindi.headline({"verdict": v, "site": "x.org", "headline": ""}))
 
 if __name__ == "__main__":
     unittest.main()

@@ -183,5 +183,29 @@ class TitleMatch(unittest.TestCase):
         self.assertTrue(n("学报"))
 
 
+
+
+class BareLink(unittest.TestCase):
+    RW = {"available": True, "entries": [], "updated": "x"}
+
+    def run_with(self, homepage, text="https://www.nature.com/nature/"):
+        from kasauti import check, sources
+        rec = {"https://api.openalex.org/sources?per-page=5&search=nature":
+               [200, {"results": [{"display_name": "Nature", "homepage_url": homepage, "issn": ["0028-0836"], "first_publication_year": 1869}]}]}
+        return check.check(text, fetcher=sources.Replay(rec), rw_data=self.RW)
+
+    def test_names_come_from_the_link_only(self):
+        from kasauti import check
+        self.assertEqual(check.link_names("https://www.nature.com/nature/"), ["nature"])
+        self.assertEqual(check.link_names("https://www.thelancet.com/journals/lancet/home"), ["lancet"])
+        self.assertEqual(check.link_names("see https://www.nature.com/nature/ please"), [])
+
+    def test_guess_confirms_when_the_registry_holds_that_site(self):
+        self.assertEqual(self.run_with("https://www.nature.com/nature/")["verdict"], "match")
+
+    def test_guess_never_accuses(self):
+        r = self.run_with("https://real-nature.org/")
+        self.assertEqual((r["verdict"], r["journal"], r["advice_id"]), ("unconfirmed", None, "need_issn"))
+
 if __name__ == "__main__":
     unittest.main()

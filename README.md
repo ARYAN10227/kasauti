@@ -77,7 +77,7 @@ With the list on, but each clone's own entry removed as if it hadn't been report
 
 It may have seen the public list in training; we can't tell. What Kasauti adds is the record behind the answer, which you can open and check before you pay.
 
-Run on 22 December 2026 against the list as updated on 9 November 2026. The counts are in [`backtest/summary.json`](backtest/summary.json) and [`backtest/chatbot.json`](backtest/chatbot.json).
+The backtest was last run on 23 December 2026 and the chatbot comparison on 22 December, against the list as updated on 9 November 2026. The counts are in [`backtest/summary.json`](backtest/summary.json) and [`backtest/chatbot.json`](backtest/chatbot.json).
 
 ## Run it yourself
 
@@ -129,6 +129,7 @@ flowchart TD
 - Registries can be wrong. In all 17 wrong passes above, a registry held the clone's address as the journal's home page.
 - "Can't confirm" is the most common answer for a clone nobody has reported.
 - It does not check claims such as "Scopus indexed" yet.
+- A bare link works only when the journal's name is in the address and the registry holds that same site. That guess can confirm a site but never accuse one. Otherwise Kasauti asks for the ISSN or the whole email.
 - Endings such as `ac.in` come from a short list and a general rule, not the full Public Suffix List.
 - The rate limit lives in each server copy's memory, so it is best effort. If the free AI quota runs out, answers come without the AI text.
 - In Hindi, only the answer, the explanation and the advice are translated. The checks on Hindi text are cruder than the English ones, so more explanations are dropped.
