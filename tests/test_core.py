@@ -1,0 +1,142 @@
+"""One test per rule in the core logic. No network: `python3 -m unittest discover tests`."""
+import time
+import unittest
+
+from kasauti import domains, issn, reader, verdict
+
+RW = {"available": True, "page": "rw", "entries": [{
+    "clone_title": "Bulletin of Mathematical Sciences", "clone_hosts": ["btmsjournal.com"],
+    "clone_issns": ["0007-4497"], "original_title": "Bulletin des Sciences Mathématiques",
+    "original_issns": ["0007-4497"], "original_url": "https://www.sciencedirect.com/journal/bulletin-des-sciences-mathematiques"}]}
+JOURNAL = {"status": "found", "title": "Bulletin des Sciences Mathématiques", "publisher": "Elsevier BV",
+           "first_year": 1879, "issns": ["0007-4497"], "found_in": ["OpenAlex"], "link": "x",
+           "homepages": [{"url": "https://www.journals.elsevier.com/bulletin-des-sciences-mathematiques", "source": "OpenAlex", "link": "x"}],
+           "flagged_hijacked": False}
+NO_FIELDS = {"pressure": [], "turnaround": None}
+
+
+def facts(**kw):
+    base = {"site": None, "issn": "0007-4497", "issn_valid": True, "journal": JOURNAL, "whois": None, "rw": RW}
+    return base | kw
+
+
+class Issn(unittest.TestCase):
+    def test_check_digit(self):
+        self.assertTrue(issn.is_valid("0007-4497"))
+        self.assertTrue(issn.is_valid("2434-561X"))
+        self.assertFalse(issn.is_valid("0007-4498"))
+
+    def test_find_skips_phone_numbers(self):
+        self.assertEqual(issn.find_all("ISSN: 0007-4497, call 98765432"), ["0007-4497"])
+
+    def test_find_keeps_bad_check_digit_when_hyphenated(self):
+        self.assertEqual(issn.find_all("ISSN 1234-5678"), ["1234-5678"])
+
+
+class Domains(unittest.TestCase):
+    def test_registered(self):
+        self.assertEqual(domains.registered("www.journals.elsevier.com"), "elsevier.com")
+        self.assertEqual(domains.registered("journal.iitd.ac.in"), "iitd.ac.in")
+
+    def test_publisher_family(self):
+        self.assertTrue(domains.same_site("sciencedirect.com", "journals.elsevier.com"))
+        self.assertFalse(domains.same_site("btmsjournal.com", "journals.elsevier.com"))
+
+    def test_find_hosts(self):
+        linked, mail = domains.find_hosts("Submit at https://btmsjournal.com/submit or www.x-journal.org. Mail ed@btms-mail.com")
+        self.assertEqual(linked, ["btmsjournal.com", "x-journal.org"])
+        self.assertEqual(mail, ["btms-mail.com"])
+
+    def test_version_numbers_are_not_hosts(self):
+        self.assertEqual(domains.find_hosts("Vol.12 No.3 pp.4-9 e.g. this")[0], [])
+
+
+class Reader(unittest.TestCase):
+    EMAIL = ("Dear Dr. Sharma, your manuscript is accepted in Bulletin des Sciences Mathématiques (ISSN 0007-4497), "
+             "a Scopus indexed journal. Kindly pay the fee of Rs. 4,500 by UPI before Friday. It will be published "
+             "within 3 days. Submit at https://btmsjournal.com/submit Regards, editor.btms@gmail.com")
+
+    def test_fields(self):
+        f = reader.read(self.EMAIL)
+        self.assertEqual(f["hosts"], ["btmsjournal.com"])
+        self.assertEqual(f["issns"], ["0007-4497"])
+        self.assertEqual(f["titles"][0], "Bulletin des Sciences Mathématiques")
+        self.assertEqual(f["fees"], ["Rs. 4,500"])
+        self.assertEqual(f["turnaround"], "within 3 days")
+        self.assertEqual({p["kind"] for p in f["pressure"]}, {"personal_pay", "index_claim", "deadline"})
+
+    def test_everything_read_is_in_the_text(self):
+        f = reader.read(self.EMAIL)
+        for value in f["titles"] + f["fees"] + f["issns"] + [f["turnaround"]] + [p["quote"] for p in f["pressure"]]:
+            self.assertIn(value, self.EMAIL)
+
+    def test_webmail_is_not_the_journal_site(self):
+        self.assertEqual(reader.read("write to editor@gmail.com")["mail_hosts"], [])
+
+    def test_hostile_input_is_fast(self):
+        start = time.time()
+        for text in ("a." * 10000, "http://" + "a" * 19000, "1234-567" * 2500, "Aa " * 6000 + "of " * 600, "₹" + "1," * 9000):
+            reader.read(text)
+        self.assertLess(time.time() - start, 0.5)
+
+
+class Verdict(unittest.TestCase):
+    def test_listed_site_is_a_clone(self):
+        v = verdict.decide(NO_FIELDS, facts(site="btmsjournal.com"))
+        self.assertEqual(v["verdict"], "clone")
+        self.assertIn("sciencedirect.com", v["real_site"])
+
+    def test_registered_site_matches(self):
+        v = verdict.decide(NO_FIELDS, facts(site="sciencedirect.com", whois={"status": "found", "registered": "1997-03-12"}))
+        self.assertEqual(v["verdict"], "match")
+        self.assertNotIn("warn", [r["status"] for r in v["rows"]])
+
+    def test_mismatch_alone_is_not_enough(self):
+        v = verdict.decide(NO_FIELDS, facts(site="other.org", rw=dict(RW, entries=[]),
+                                            whois={"status": "found", "registered": "1998-01-01"}))
+        self.assertEqual(v["verdict"], "unconfirmed")
+
+    def test_mismatch_plus_new_domain_is_likely_clone(self):
+        v = verdict.decide(NO_FIELDS, facts(site="other.org", rw=dict(RW, entries=[]),
+                                            whois={"status": "found", "registered": "2024-09-01"}))
+        self.assertEqual(v["verdict"], "likely_clone")
+
+    def test_mismatch_plus_cloned_before_is_likely_clone(self):
+        v = verdict.decide(NO_FIELDS, facts(site="other.org", whois={"status": "error"}))
+        self.assertEqual(v["verdict"], "likely_clone")
+
+    def test_old_journal_is_measured_from_the_web_era(self):
+        row = verdict.rule_domain_age("x.org", {"status": "found", "registered": "1997-03-12"}, JOURNAL)
+        self.assertEqual(row["status"], "neutral")
+
+    def test_no_homepage_on_record_is_unconfirmed(self):
+        j = dict(JOURNAL, homepages=[])
+        v = verdict.decide(NO_FIELDS, facts(site="other.org", journal=j, rw=dict(RW, entries=[]),
+                                            whois={"status": "found", "registered": "2024-09-01"}))
+        self.assertEqual(v["verdict"], "unconfirmed")
+
+    def test_no_site_is_unconfirmed_and_shows_the_real_one(self):
+        v = verdict.decide(NO_FIELDS, facts())
+        self.assertEqual(v["verdict"], "unconfirmed")
+        self.assertIn("elsevier.com", v["real_site"])
+
+    def test_list_down_is_said_out_loud(self):
+        v = verdict.decide(NO_FIELDS, facts(site="btmsjournal.com", rw={"available": False, "entries": []}))
+        self.assertEqual(v["rows"][0]["status"], "unknown")
+        self.assertNotEqual(v["verdict"], "clone")
+
+    def test_bad_check_digit_warns(self):
+        self.assertEqual(verdict.rule_issn("0007-4498", False)["status"], "warn")
+
+    def test_dead_domain_warns(self):
+        self.assertEqual(verdict.rule_domain_age("x.org", {"status": "not_registered"}, JOURNAL)["status"], "warn")
+
+    def test_pressure_never_decides(self):
+        f = {"pressure": [{"kind": "guaranteed", "quote": "guaranteed acceptance"}], "turnaround": None}
+        v = verdict.decide(f, facts(site="sciencedirect.com"))
+        self.assertEqual(v["verdict"], "match")
+        self.assertEqual(v["rows"][-1]["status"], "note")
+
+
+if __name__ == "__main__":
+    unittest.main()

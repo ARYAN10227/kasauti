@@ -1,0 +1,8 @@
+.env
+.env.*
+*.pem
+__pycache__/
+*.pyc
+.vercel/
+.DS_Store
+backtest/cache/
